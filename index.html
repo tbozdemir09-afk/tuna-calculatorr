@@ -1,0 +1,3611 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tuna Calculator Ultra AI Edition</title>
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    :root{
+      --gold1:#ffd66b;
+      --gold2:#c79a2b;
+      --gold3:#8e6715;
+
+      --bgA:#050607;
+      --bgB:#0b0d11;
+      --bgC:#11141b;
+      --bgD:#06080c;
+
+      --accentSoft:rgba(255,214,107,.16);
+      --accentSoft2:rgba(255,185,0,.08);
+      --accentGlow:rgba(255,214,107,.35);
+      --accentLine:rgba(255,214,107,.85);
+
+      --panelTop:rgba(255,255,255,.08);
+      --panelBottom:rgba(255,255,255,.02);
+      --panelAccent1:rgba(255,214,107,.09);
+      --panelAccent2:rgba(255,214,107,.015);
+
+      --chipBorder:rgba(255,214,107,.14);
+      --panelBorder:rgba(255,214,107,.18);
+      --goldBorder:rgba(255,214,107,.22);
+      --displayBorder:rgba(255,214,107,.10);
+
+      --textMain:#f8f8f8;
+      --textMuted:#a7adb8;
+
+      --shadow:0 12px 35px rgba(0,0,0,.45);
+      --bigShadow:0 40px 90px rgba(0,0,0,.48);
+      --calcShadow:0 38px 90px rgba(0,0,0,.52), 0 8px 22px rgba(0,0,0,.35);
+
+      --mouseGlow:rgba(255,214,107,.12);
+
+      --darkBtn1:#505866;
+      --darkBtn2:#252b35;
+
+      --goldBtn1:#f8db7c;
+      --goldBtn2:#bf8f27;
+      --goldBtn3:#865f12;
+
+      --greenBtn1:#57f2ac;
+      --greenBtn2:#1fa15e;
+
+      --redBtn1:#ff6b6b;
+      --redBtn2:#c41f1f;
+
+      --blueBtn1:#75b8ff;
+      --blueBtn2:#2159d8;
+
+      --neonOuter:rgba(255,214,107,0);
+      --neonInner:rgba(255,214,107,0);
+
+      --ai1:#7ec2ff;
+      --ai2:#4b6cff;
+      --aiGlow:rgba(115,160,255,.38);
+    }
+
+    html{ scroll-behavior:smooth; }
+
+    body{
+      min-height:100vh;
+      color:var(--textMain);
+      overflow-x:hidden;
+      background:
+        radial-gradient(circle at 15% 10%, var(--accentSoft), transparent 18%),
+        radial-gradient(circle at 85% 85%, var(--accentSoft2), transparent 18%),
+        radial-gradient(circle at 50% 40%, rgba(80,120,255,.07), transparent 28%),
+        linear-gradient(135deg, var(--bgA) 0%, var(--bgB) 35%, var(--bgC) 70%, var(--bgD) 100%);
+      position:relative;
+      transition:background .45s ease;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.18;
+      background-image:
+        linear-gradient(45deg, rgba(255,255,255,.04) 25%, transparent 25%, transparent 50%, rgba(255,255,255,.04) 50%, rgba(255,255,255,.04) 75%, transparent 75%, transparent),
+        linear-gradient(-45deg, rgba(255,255,255,.02) 25%, transparent 25%, transparent 50%, rgba(255,255,255,.02) 50%, rgba(255,255,255,.02) 75%, transparent 75%, transparent);
+      background-size:18px 18px, 18px 18px;
+      mix-blend-mode:soft-light;
+      z-index:0;
+    }
+
+    body::after{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background:
+        linear-gradient(transparent 0 95%, rgba(255,255,255,.03) 100%),
+        linear-gradient(90deg, transparent 0 95%, rgba(255,255,255,.025) 100%);
+      background-size:100% 4px, 4px 100%;
+      opacity:.08;
+      z-index:0;
+    }
+
+    .starfield{
+      position:fixed;
+      inset:0;
+      z-index:0;
+      pointer-events:none;
+      overflow:hidden;
+    }
+
+    .star{
+      position:absolute;
+      border-radius:50%;
+      background:#fff;
+      opacity:.7;
+      animation:twinkleStar linear infinite;
+    }
+
+    @keyframes twinkleStar{
+      0%,100%{opacity:.12; transform:scale(.7)}
+      50%{opacity:.95; transform:scale(1.3)}
+    }
+
+    .aurora{
+      position:fixed;
+      inset:0;
+      z-index:0;
+      pointer-events:none;
+      overflow:hidden;
+      filter:blur(20px);
+      opacity:.55;
+    }
+
+    .aurora span{
+      position:absolute;
+      width:38vw;
+      height:38vw;
+      border-radius:50%;
+      mix-blend-mode:screen;
+      animation:auroraMove 18s ease-in-out infinite alternate;
+    }
+
+    .aurora span:nth-child(1){
+      left:-5%;
+      top:5%;
+      background:radial-gradient(circle, rgba(255,214,107,.18), transparent 70%);
+    }
+
+    .aurora span:nth-child(2){
+      right:-5%;
+      top:20%;
+      background:radial-gradient(circle, rgba(100,140,255,.18), transparent 70%);
+      animation-duration:22s;
+    }
+
+    .aurora span:nth-child(3){
+      left:20%;
+      bottom:-10%;
+      background:radial-gradient(circle, rgba(70,255,180,.12), transparent 70%);
+      animation-duration:20s;
+    }
+
+    @keyframes auroraMove{
+      0%{transform:translate(0,0) scale(1)}
+      50%{transform:translate(40px,-30px) scale(1.12)}
+      100%{transform:translate(-30px,25px) scale(.95)}
+    }
+
+    .mouse-light{
+      position:fixed;
+      width:520px;
+      height:520px;
+      left:0;
+      top:0;
+      border-radius:50%;
+      pointer-events:none;
+      z-index:1;
+      background:radial-gradient(circle, var(--mouseGlow) 0%, rgba(255,255,255,0) 65%);
+      filter:blur(20px);
+      transform:translate(-50%,-50%);
+      transition:transform .06s linear;
+    }
+
+    .bg-lines{
+      position:fixed;
+      inset:0;
+      overflow:hidden;
+      pointer-events:none;
+      z-index:0;
+      opacity:.7;
+    }
+
+    .bg-line{
+      position:absolute;
+      width:1px;
+      height:220px;
+      background:linear-gradient(180deg, transparent, var(--accentLine), transparent);
+      box-shadow:0 0 18px var(--accentGlow);
+      opacity:.28;
+      animation:floatLine linear infinite;
+    }
+
+    .bg-line.l1{ left:10%; top:-10%; animation-duration:14s; animation-delay:-2s; }
+    .bg-line.l2{ left:24%; top:18%; animation-duration:18s; animation-delay:-8s; height:280px; }
+    .bg-line.l3{ left:51%; top:-5%; animation-duration:16s; animation-delay:-5s; }
+    .bg-line.l4{ left:77%; top:10%; animation-duration:20s; animation-delay:-10s; height:260px; }
+    .bg-line.l5{ left:90%; top:-8%; animation-duration:15s; animation-delay:-4s; }
+
+    @keyframes floatLine{
+      0%{ transform:translateY(-60px) translateX(0) rotate(15deg); opacity:0; }
+      15%{ opacity:.28; }
+      50%{ transform:translateY(35vh) translateX(24px) rotate(15deg); opacity:.45; }
+      100%{ transform:translateY(105vh) translateX(-16px) rotate(15deg); opacity:0; }
+    }
+
+    .glow{
+      position:fixed;
+      border-radius:50%;
+      filter:blur(60px);
+      z-index:0;
+      pointer-events:none;
+    }
+
+    .g1{
+      width:240px;height:240px;
+      background:var(--accentSoft);
+      left:4%; top:7%;
+      animation:float1 8s ease-in-out infinite;
+    }
+
+    .g2{
+      width:320px;height:320px;
+      background:var(--accentSoft2);
+      right:3%; bottom:4%;
+      animation:float2 10s ease-in-out infinite;
+    }
+
+    .g3{
+      width:190px;height:190px;
+      background:rgba(255,255,255,.05);
+      right:16%; top:15%;
+      animation:float1 11s ease-in-out infinite;
+    }
+
+    @keyframes float1{
+      0%,100%{transform:translateY(0) translateX(0)}
+      50%{transform:translateY(-18px) translateX(12px)}
+    }
+
+    @keyframes float2{
+      0%,100%{transform:translateY(0) translateX(0)}
+      50%{transform:translateY(16px) translateX(-14px)}
+    }
+
+    .rings{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:0;
+      overflow:hidden;
+    }
+
+    .ring{
+      position:absolute;
+      border:1px solid rgba(255,255,255,.06);
+      border-top-color:rgba(255,214,107,.28);
+      border-left-color:rgba(115,160,255,.18);
+      border-radius:50%;
+      animation:rotateRing linear infinite;
+      box-shadow:0 0 40px rgba(255,214,107,.05);
+    }
+
+    .ring.r1{ width:420px;height:420px; right:-100px; top:120px; animation-duration:34s; }
+    .ring.r2{ width:260px;height:260px; left:-90px; bottom:120px; animation-duration:28s; }
+    .ring.r3{ width:160px;height:160px; right:12%; bottom:15%; animation-duration:18s; }
+
+    @keyframes rotateRing{
+      from{transform:rotate(0deg)}
+      to{transform:rotate(360deg)}
+    }
+
+    .page{
+      position:relative;
+      z-index:2;
+      width:min(1460px, 95%);
+      margin:auto;
+      padding:24px 0 38px;
+      animation:pageIntro .9s cubic-bezier(.2,.8,.2,1);
+      transform-origin:top center;
+    }
+
+    @keyframes pageIntro{
+      0%{
+        opacity:0;
+        transform:translateY(26px) scale(.985);
+        filter:blur(5px);
+      }
+      100%{
+        opacity:1;
+        transform:translateY(0) scale(1);
+        filter:blur(0);
+      }
+    }
+
+    .theme-bar{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:10px;
+      margin:0 0 16px;
+      flex-wrap:wrap;
+      animation:fadeDown .7s ease .03s both;
+    }
+
+    .theme-btn{
+      width:18px;
+      height:18px;
+      border:none;
+      border-radius:50%;
+      cursor:pointer;
+      box-shadow:
+        0 0 0 2px rgba(255,255,255,.08),
+        0 6px 14px rgba(0,0,0,.28);
+      transition:.18s ease;
+    }
+
+    .theme-btn:hover{ transform:scale(1.15); }
+
+    .theme-btn.active{
+      box-shadow:
+        0 0 0 2px rgba(255,255,255,.18),
+        0 0 0 5px rgba(255,255,255,.06),
+        0 6px 14px rgba(0,0,0,.28);
+      transform:scale(1.12);
+    }
+
+    .theme-btn.red{background:linear-gradient(180deg,#ff8a8a,#d92222);}
+    .theme-btn.yellow{background:linear-gradient(180deg,#ffe68a,#d6a300);}
+    .theme-btn.blue{background:linear-gradient(180deg,#7eb7ff,#2463d6);}
+    .theme-btn.green{background:linear-gradient(180deg,#7ff0b2,#1f9f5f);}
+    .theme-btn.purple{background:linear-gradient(180deg,#c59cff,#7b31d6);}
+
+    .toggle-chip{
+      border:none;
+      padding:10px 15px;
+      border-radius:999px;
+      cursor:pointer;
+      background:rgba(255,255,255,.05);
+      color:#f3e3ba;
+      border:1px solid var(--chipBorder);
+      font-weight:800;
+      letter-spacing:.5px;
+      transition:.2s;
+      box-shadow:0 6px 14px rgba(0,0,0,.18);
+    }
+
+    .toggle-chip:hover{
+      transform:translateY(-2px);
+      background:rgba(255,255,255,.08);
+    }
+
+    .toggle-chip.active{
+      background:linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.05));
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,.06) inset,
+        0 0 24px var(--neonOuter),
+        0 8px 16px rgba(0,0,0,.28);
+    }
+
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      margin-bottom:18px;
+      animation:fadeDown .7s ease .08s both;
+      flex-wrap:wrap;
+    }
+
+    @keyframes fadeDown{
+      0%{ opacity:0; transform:translateY(-18px); }
+      100%{ opacity:1; transform:translateY(0); }
+    }
+
+    .brand{
+      position:relative;
+      padding:14px 28px;
+      border-radius:999px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.03)),
+        linear-gradient(90deg, rgba(255,255,255,.05), rgba(255,255,255,.01));
+      border:1px solid rgba(255,255,255,.08);
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,.03) inset,
+        0 0 28px var(--accentGlow),
+        var(--shadow);
+      backdrop-filter:blur(16px);
+      -webkit-backdrop-filter:blur(16px);
+      font-size:30px;
+      font-weight:900;
+      letter-spacing:3px;
+      color:#fff6d8;
+      text-shadow:0 0 10px var(--accentGlow);
+      overflow:hidden;
+    }
+
+    .brand::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(120deg, transparent 0%, rgba(255,255,255,.10) 30%, transparent 55%);
+      transform:translateX(-120%);
+      animation:brandSweep 6s ease-in-out infinite;
+    }
+
+    .brand::after{
+      content:"";
+      position:absolute;
+      inset:2px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.05);
+      pointer-events:none;
+    }
+
+    @keyframes brandSweep{
+      0%,60%{ transform:translateX(-120%); }
+      80%,100%{ transform:translateX(130%); }
+    }
+
+    .status-pills{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .status-pill{
+      padding:11px 15px;
+      border-radius:999px;
+      background:rgba(255,255,255,.055);
+      border:1px solid rgba(255,255,255,.08);
+      color:#eef4ff;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:800;
+      box-shadow:0 10px 18px rgba(0,0,0,.18);
+      backdrop-filter:blur(14px);
+      -webkit-backdrop-filter:blur(14px);
+    }
+
+    .dot{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:#56f4a4;
+      box-shadow:0 0 12px rgba(86,244,164,.8);
+      animation:pulseDot 1.5s infinite;
+    }
+
+    @keyframes pulseDot{
+      0%,100%{ transform:scale(.9); opacity:.75; }
+      50%{ transform:scale(1.25); opacity:1; }
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:22px;
+      margin-bottom:24px;
+      align-items:stretch;
+      animation:fadeUp .8s ease .18s both;
+    }
+
+    .main{
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:22px;
+      animation:fadeUp .85s ease .28s both;
+      align-items:start;
+    }
+
+    .left-zone{
+      display:grid;
+      grid-template-columns: 1.02fr .98fr;
+      gap:22px;
+    }
+
+    @keyframes fadeUp{
+      0%{ opacity:0; transform:translateY(24px); }
+      100%{ opacity:1; transform:translateY(0); }
+    }
+
+    .hero-left,
+    .hero-right,
+    .panel{
+      border-radius:30px;
+      background:
+        linear-gradient(180deg, var(--panelTop), var(--panelBottom)),
+        linear-gradient(135deg, var(--panelAccent1), var(--panelAccent2));
+      border:1px solid var(--panelBorder);
+      box-shadow:
+        var(--bigShadow),
+        inset 0 0 0 1px rgba(255,255,255,.03),
+        inset 0 18px 35px rgba(255,255,255,.02);
+      overflow:hidden;
+      position:relative;
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
+    }
+
+    .panel::after,
+    .hero-left::after,
+    .hero-right::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      background:linear-gradient(115deg, rgba(255,255,255,.10) 0%, transparent 28%, transparent 70%, rgba(255,255,255,.03) 100%);
+      opacity:.45;
+    }
+
+    .carbon{ position:relative; }
+
+    .carbon::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background-image:
+        linear-gradient(45deg, rgba(255,255,255,.035) 25%, transparent 25%, transparent 50%, rgba(255,255,255,.035) 50%, rgba(255,255,255,.035) 75%, transparent 75%, transparent),
+        linear-gradient(-45deg, rgba(255,255,255,.02) 25%, transparent 25%, transparent 50%, rgba(255,255,255,.02) 50%, rgba(255,255,255,.02) 75%, transparent 75%, transparent);
+      background-size:18px 18px, 18px 18px;
+      opacity:.18;
+      pointer-events:none;
+    }
+
+    .gold-line{
+      position:absolute;
+      inset:0 auto auto 0;
+      width:100%;
+      height:1px;
+      background:linear-gradient(90deg, transparent, var(--accentLine), transparent);
+      box-shadow:0 0 18px var(--accentGlow);
+      pointer-events:none;
+      z-index:2;
+    }
+
+    .hero-left{
+      padding:24px;
+      min-height:250px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+
+    .hero-small{
+      color:var(--gold1);
+      font-size:12px;
+      letter-spacing:3px;
+      font-weight:800;
+      margin-bottom:12px;
+      text-shadow:0 0 10px var(--accentGlow);
+    }
+
+    .hero-title{
+      font-size:48px;
+      line-height:1.03;
+      font-weight:900;
+      letter-spacing:1px;
+      color:#fff;
+      text-shadow:0 0 18px rgba(255,255,255,.02);
+    }
+
+    .hero-title span{
+      background:linear-gradient(180deg, #fff8e1, var(--gold1) 70%, var(--gold3));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      text-shadow:none;
+    }
+
+    .hero-desc{
+      margin-top:14px;
+      max-width:720px;
+      color:#c4cad6;
+      line-height:1.7;
+      font-size:15px;
+    }
+
+    .hero-badges{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:20px;
+    }
+
+    .mini-badge{
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.05);
+      border:1px solid var(--chipBorder);
+      color:#f5deb0;
+      font-size:13px;
+      font-weight:700;
+      letter-spacing:.5px;
+      backdrop-filter:blur(10px);
+      -webkit-backdrop-filter:blur(10px);
+    }
+
+    .hero-right{
+      padding:18px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:250px;
+    }
+
+    .logo-box{
+      width:100%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+
+    .logo-card{
+      width:180px;
+      height:180px;
+      border-radius:28px;
+      position:relative;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.03)),
+        linear-gradient(135deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
+      border:1px solid var(--goldBorder);
+      box-shadow:
+        0 0 22px var(--accentGlow),
+        inset 0 0 0 1px rgba(255,255,255,.04),
+        inset 0 10px 18px rgba(255,255,255,.04);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      transform-style:preserve-3d;
+      transition:transform .25s ease, box-shadow .25s ease;
+    }
+
+    .logo-card:hover{
+      transform:translateY(-8px) rotateX(8deg) rotateY(-8deg) scale(1.03);
+      box-shadow:
+        0 0 28px var(--accentGlow),
+        0 18px 35px rgba(0,0,0,.32);
+    }
+
+    .logo-card::before{
+      content:"";
+      position:absolute;
+      inset:-30%;
+      background:conic-gradient(from 0deg, transparent, rgba(255,255,255,.08), transparent 20%, var(--accentGlow), transparent 40%);
+      animation:spin 6s linear infinite;
+    }
+
+    .logo-card::after{
+      content:"";
+      position:absolute;
+      inset:2px;
+      border-radius:26px;
+      background:
+        linear-gradient(180deg, rgba(11,13,17,.95), rgba(19,22,28,.94));
+    }
+
+    .logo-card img{
+      position:relative;
+      z-index:1;
+      width:126px;
+      max-height:126px;
+      object-fit:contain;
+      filter:drop-shadow(0 0 16px var(--accentGlow));
+    }
+
+    @keyframes spin{ to{transform:rotate(360deg)} }
+
+    .hero-stats{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+      margin-top:18px;
+    }
+
+    .hero-stat{
+      padding:16px;
+      border-radius:22px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      box-shadow:0 12px 24px rgba(0,0,0,.16);
+    }
+
+    .hero-stat small{
+      color:#b8c0cf;
+      display:block;
+      margin-bottom:8px;
+      letter-spacing:1px;
+    }
+
+    .hero-stat strong{
+      font-size:24px;
+      color:#fff7db;
+    }
+
+    .calc-panel{
+      padding:22px;
+      box-shadow:var(--calcShadow), inset 0 0 0 1px rgba(255,255,255,.03);
+    }
+
+    .side-panel{
+      padding:20px;
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+
+    .head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:14px;
+      flex-wrap:wrap;
+    }
+
+    .label{
+      color:var(--gold1);
+      font-size:12px;
+      letter-spacing:3px;
+      font-weight:900;
+      text-shadow:0 0 10px var(--accentGlow);
+    }
+
+    .display-wrap{
+      padding:16px;
+      border-radius:26px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)),
+        linear-gradient(135deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+      border:1px solid rgba(255,255,255,.08);
+      margin-bottom:18px;
+      box-shadow:
+        inset 0 0 20px rgba(255,255,255,.02),
+        0 18px 40px rgba(0,0,0,.22);
+      backdrop-filter:blur(16px);
+      -webkit-backdrop-filter:blur(16px);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .display-wrap::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(120deg, rgba(255,255,255,.08), transparent 35%, transparent 70%, rgba(255,255,255,.03));
+      pointer-events:none;
+    }
+
+    .display-status{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-bottom:8px;
+      position:relative;
+      z-index:1;
+      flex-wrap:wrap;
+    }
+
+    .mini-screen{
+      min-height:18px;
+      text-align:right;
+      color:var(--textMuted);
+      font-size:13px;
+      word-break:break-all;
+      letter-spacing:.5px;
+      position:relative;
+      z-index:1;
+      flex:1;
+    }
+
+    .display-mini-chip{
+      padding:6px 10px;
+      border-radius:999px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      color:#d8e6ff;
+      font-size:11px;
+      font-weight:800;
+      letter-spacing:1px;
+    }
+
+    #ekran{
+      width:100%;
+      height:96px;
+      border:none;
+      outline:none;
+      border-radius:18px;
+      padding:0 18px;
+      background:
+        linear-gradient(180deg, #06070a, #000 60%, #0c0f14);
+      box-shadow:
+        inset 0 0 24px rgba(255,255,255,.04),
+        0 0 0 1px var(--displayBorder),
+        0 0 26px rgba(0,0,0,.35);
+      color:#fffdf5;
+      font-size:42px;
+      text-align:right;
+      letter-spacing:1px;
+      position:relative;
+      z-index:1;
+      transition:box-shadow .25s ease, text-shadow .25s ease, transform .18s ease;
+    }
+
+    #ekran.display-flip{ animation:numberFlip .22s ease; }
+
+    @keyframes numberFlip{
+      0%{ opacity:.35; transform:translateY(10px) scale(.985); }
+      100%{ opacity:1; transform:translateY(0) scale(1); }
+    }
+
+    .suggestion-bar{
+      display:flex;
+      gap:10px;
+      overflow:auto;
+      padding-bottom:6px;
+      margin:0 0 16px;
+    }
+
+    .suggestion-bar::-webkit-scrollbar{height:6px}
+    .suggestion-bar::-webkit-scrollbar-thumb{
+      background:rgba(255,255,255,.12);
+      border-radius:999px;
+    }
+
+    .smart-chip{
+      border:none;
+      white-space:nowrap;
+      padding:11px 14px;
+      border-radius:999px;
+      cursor:pointer;
+      background:rgba(255,255,255,.06);
+      color:#e7edf9;
+      border:1px solid rgba(255,255,255,.08);
+      font-weight:800;
+      transition:.18s ease;
+      box-shadow:0 10px 18px rgba(0,0,0,.18);
+    }
+
+    .smart-chip:hover{
+      transform:translateY(-2px);
+      box-shadow:0 0 18px var(--accentGlow), 0 10px 18px rgba(0,0,0,.18);
+    }
+
+    .keys{
+      display:grid;
+      grid-template-columns:repeat(5, 1fr);
+      gap:12px;
+      perspective:900px;
+    }
+
+    .btn{
+      position:relative;
+      height:72px;
+      border:none;
+      border-radius:22px;
+      color:#fff;
+      font-size:28px;
+      font-weight:900;
+      cursor:pointer;
+      transition:transform .12s ease, filter .16s ease, box-shadow .2s ease, border-color .2s ease;
+      overflow:hidden;
+      background:
+        linear-gradient(180deg, var(--darkBtn1), var(--darkBtn2));
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.14),
+        inset 0 -8px 12px rgba(0,0,0,.22),
+        0 12px 22px rgba(0,0,0,.34),
+        0 2px 0 rgba(0,0,0,.20);
+      border:1px solid rgba(255,255,255,.06);
+      transform-style:preserve-3d;
+    }
+
+    .btn::before{
+      content:"";
+      position:absolute;
+      top:-180%;
+      left:-40%;
+      width:42%;
+      height:420%;
+      background:linear-gradient(90deg, transparent, rgba(255,255,255,.28), transparent);
+      transform:rotate(25deg);
+      opacity:0;
+    }
+
+    .btn::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      border-radius:inherit;
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.04);
+      pointer-events:none;
+    }
+
+    .btn:hover{
+      transform:translateY(-3px) scale(1.03) rotateX(4deg);
+      filter:brightness(1.06);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.18),
+        inset 0 -8px 12px rgba(0,0,0,.18),
+        0 16px 26px rgba(0,0,0,.38),
+        0 0 18px var(--accentGlow);
+      border-color:rgba(255,255,255,.12);
+    }
+
+    .btn:hover::before{
+      opacity:1;
+      animation:shine .85s ease;
+    }
+
+    .btn:active{
+      transform:translateY(3px) scale(.98);
+      box-shadow:
+        inset 0 2px 8px rgba(0,0,0,.24),
+        0 5px 12px rgba(0,0,0,.26);
+    }
+
+    .btn.gold{
+      background:
+        linear-gradient(180deg, var(--goldBtn1), var(--goldBtn2) 65%, var(--goldBtn3));
+      color:#201500;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.24),
+        inset 0 -8px 12px rgba(115,72,0,.18),
+        0 12px 22px rgba(0,0,0,.34),
+        0 0 18px rgba(199,154,43,.18);
+      border:1px solid rgba(255,230,160,.24);
+    }
+
+    .btn.gold:hover{
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.30),
+        inset 0 -8px 12px rgba(115,72,0,.16),
+        0 16px 26px rgba(0,0,0,.38),
+        0 0 22px var(--accentGlow),
+        0 0 34px var(--neonOuter);
+    }
+
+    .btn.dark{ background:linear-gradient(180deg, var(--darkBtn1), var(--darkBtn2)); }
+
+    .btn.green{
+      background:linear-gradient(180deg, var(--greenBtn1), var(--greenBtn2));
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.20),
+        inset 0 -8px 12px rgba(0,75,33,.18),
+        0 12px 22px rgba(0,0,0,.34),
+        0 0 14px rgba(31,161,94,.20);
+      color:#082416;
+    }
+
+    .btn.red{
+      background:linear-gradient(180deg, var(--redBtn1), var(--redBtn2));
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.20),
+        inset 0 -8px 12px rgba(95,0,0,.18),
+        0 12px 22px rgba(0,0,0,.34),
+        0 0 14px rgba(196,31,31,.20);
+    }
+
+    .btn.blue{
+      background:linear-gradient(180deg, var(--blueBtn1), var(--blueBtn2));
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.20),
+        inset 0 -8px 12px rgba(0,30,95,.18),
+        0 12px 22px rgba(0,0,0,.34),
+        0 0 14px rgba(33,89,216,.20);
+      color:#081a3c;
+    }
+
+    .btn.wide{ grid-column:span 2; }
+
+    @keyframes shine{
+      from{transform:translateX(-220%) rotate(25deg)}
+      to{transform:translateX(350%) rotate(25deg)}
+    }
+
+    .sci-wrap{
+      margin-top:16px;
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:16px;
+    }
+
+    .sci-panel{
+      display:none;
+      grid-template-columns:repeat(4,1fr);
+      gap:10px;
+      margin-top:12px;
+    }
+
+    .sci-panel.open{
+      display:grid;
+    }
+
+    .sci-btn{
+      height:58px;
+      font-size:18px;
+      border-radius:18px;
+    }
+
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .chip{
+      border:none;
+      padding:10px 14px;
+      border-radius:999px;
+      cursor:pointer;
+      background:rgba(255,255,255,.05);
+      color:#f3e3ba;
+      border:1px solid var(--chipBorder);
+      font-weight:700;
+      transition:.15s;
+      backdrop-filter:blur(10px);
+      -webkit-backdrop-filter:blur(10px);
+    }
+
+    .chip:hover{
+      transform:translateY(-2px);
+      background:rgba(255,255,255,.08);
+      box-shadow:0 0 16px var(--accentGlow);
+    }
+
+    .card-grid{
+      display:grid;
+      grid-template-columns:repeat(2, 1fr);
+      gap:12px;
+    }
+
+    .stat-card,
+    .info-card{
+      padding:16px;
+      border-radius:22px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.08);
+      box-shadow:
+        inset 0 0 14px rgba(255,255,255,.02),
+        0 12px 24px rgba(0,0,0,.18);
+      backdrop-filter:blur(14px);
+      -webkit-backdrop-filter:blur(14px);
+    }
+
+    .stat-card small,
+    .info-card small{
+      display:block;
+      color:#bfc6d4;
+      letter-spacing:1px;
+      margin-bottom:8px;
+    }
+
+    .stat-card strong{
+      font-size:26px;
+      color:#fff7dd;
+      text-shadow:0 0 12px var(--accentGlow);
+    }
+
+    .history-box,.favorites-box{
+      min-height:160px;
+      max-height:280px;
+      overflow:auto;
+      padding:10px;
+      border-radius:24px;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.18), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.08);
+      box-shadow:
+        inset 0 0 20px rgba(255,255,255,.02),
+        0 10px 24px rgba(0,0,0,.15);
+      backdrop-filter:blur(12px);
+      -webkit-backdrop-filter:blur(12px);
+    }
+
+    .history-box::-webkit-scrollbar,
+    .favorites-box::-webkit-scrollbar,
+    .chat-messages::-webkit-scrollbar{
+      width:8px;
+    }
+
+    .history-box::-webkit-scrollbar-thumb,
+    .favorites-box::-webkit-scrollbar-thumb,
+    .chat-messages::-webkit-scrollbar-thumb{
+      background:rgba(255,255,255,.12);
+      border-radius:999px;
+    }
+
+    .history-item,.favorite-item{
+      padding:13px;
+      border-radius:18px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      margin-bottom:10px;
+      cursor:pointer;
+      transition:.15s;
+      backdrop-filter:blur(10px);
+      -webkit-backdrop-filter:blur(10px);
+    }
+
+    .history-item:hover,.favorite-item:hover{
+      transform:translateY(-1px);
+      background:rgba(255,255,255,.08);
+      box-shadow:0 0 18px rgba(255,255,255,.03), 0 0 16px var(--accentGlow);
+    }
+
+    .history-exp,.favorite-exp{
+      color:#c3cad6;
+      font-size:14px;
+      margin-bottom:5px;
+      word-break:break-all;
+    }
+
+    .history-res,.favorite-res{
+      font-size:24px;
+      font-weight:900;
+      color:#fff8e2;
+      word-break:break-all;
+      text-shadow:0 0 12px rgba(255,255,255,.02);
+    }
+
+    .favorite-actions{
+      display:flex;
+      gap:8px;
+      margin-top:8px;
+      flex-wrap:wrap;
+    }
+
+    .mini-action{
+      border:none;
+      padding:7px 10px;
+      border-radius:999px;
+      background:rgba(255,255,255,.06);
+      color:#f7edcf;
+      border:1px solid rgba(255,255,255,.08);
+      cursor:pointer;
+      font-size:12px;
+      font-weight:800;
+    }
+
+    .empty{
+      color:#98a1b1;
+      line-height:1.7;
+      padding:8px;
+    }
+
+    .chat-panel{
+      padding:20px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      min-height:980px;
+      position:sticky;
+      top:18px;
+    }
+
+    .chat-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .ai-badge{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:12px 14px;
+      border-radius:18px;
+      background:linear-gradient(135deg, rgba(126,194,255,.16), rgba(75,108,255,.10));
+      border:1px solid rgba(126,194,255,.22);
+      box-shadow:0 0 24px rgba(75,108,255,.12);
+      font-weight:900;
+      color:#eef6ff;
+    }
+
+    .ai-badge .orb{
+      width:12px;
+      height:12px;
+      border-radius:50%;
+      background:linear-gradient(180deg, var(--ai1), var(--ai2));
+      box-shadow:0 0 18px var(--aiGlow);
+      animation:pulseDot 1.6s infinite;
+    }
+
+    .chat-messages{
+      flex:1;
+      min-height:420px;
+      max-height:620px;
+      overflow:auto;
+      padding:12px;
+      border-radius:24px;
+      background:
+        linear-gradient(180deg, rgba(5,8,18,.75), rgba(15,18,25,.65));
+      border:1px solid rgba(126,194,255,.12);
+      box-shadow:
+        inset 0 0 28px rgba(255,255,255,.02),
+        0 16px 28px rgba(0,0,0,.2);
+    }
+
+    .msg{
+      display:flex;
+      gap:10px;
+      margin-bottom:12px;
+      align-items:flex-start;
+      animation:msgIn .25s ease;
+    }
+
+    @keyframes msgIn{
+      from{opacity:0; transform:translateY(12px)}
+      to{opacity:1; transform:translateY(0)}
+    }
+
+    .avatar{
+      width:38px;
+      height:38px;
+      border-radius:50%;
+      flex:0 0 38px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:900;
+      box-shadow:0 8px 16px rgba(0,0,0,.2);
+    }
+
+    .avatar.ai{
+      background:linear-gradient(180deg, var(--ai1), var(--ai2));
+      color:#fff;
+    }
+
+    .avatar.user{
+      background:linear-gradient(180deg, #ffd66b, #a87414);
+      color:#1d1400;
+    }
+
+    .bubble{
+      max-width:100%;
+      padding:14px 15px;
+      border-radius:18px;
+      line-height:1.6;
+      font-size:14px;
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.05);
+      color:#eef3ff;
+      box-shadow:0 10px 18px rgba(0,0,0,.16);
+      white-space:pre-wrap;
+    }
+
+    .msg.user .bubble{
+      background:rgba(255,214,107,.10);
+      color:#fff8eb;
+      border-color:rgba(255,214,107,.16);
+    }
+
+    .msg.ai .bubble{
+      background:rgba(126,194,255,.08);
+      border-color:rgba(126,194,255,.16);
+    }
+
+    .typing{
+      display:flex;
+      gap:6px;
+      align-items:center;
+      padding:14px 16px;
+    }
+
+    .typing span{
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:#9ec0ff;
+      animation:typing 1s infinite;
+    }
+
+    .typing span:nth-child(2){ animation-delay:.15s; }
+    .typing span:nth-child(3){ animation-delay:.3s; }
+
+    @keyframes typing{
+      0%,80%,100%{ transform:scale(.7); opacity:.4; }
+      40%{ transform:scale(1); opacity:1; }
+    }
+
+    .chat-tools{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:10px;
+    }
+
+    .chat-input-wrap{
+      display:flex;
+      gap:10px;
+      align-items:flex-end;
+    }
+
+    .chat-input{
+      flex:1;
+      min-height:62px;
+      max-height:140px;
+      resize:vertical;
+      padding:14px 16px;
+      border-radius:20px;
+      outline:none;
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.05);
+      color:#f5f7fb;
+      box-shadow:0 12px 20px rgba(0,0,0,.18);
+    }
+
+    .chat-send{
+      min-width:62px;
+      height:62px;
+      border:none;
+      border-radius:20px;
+      cursor:pointer;
+      font-size:22px;
+      font-weight:900;
+      color:#fff;
+      background:linear-gradient(180deg, var(--ai1), var(--ai2));
+      box-shadow:0 10px 20px rgba(40,88,255,.25);
+      transition:.18s ease;
+    }
+
+    .chat-send:hover{
+      transform:translateY(-2px) scale(1.03);
+      box-shadow:0 0 20px rgba(40,88,255,.32), 0 10px 20px rgba(40,88,255,.25);
+    }
+
+    .insight-box{
+      display:grid;
+      gap:12px;
+    }
+
+    .insight-card{
+      padding:16px;
+      border-radius:22px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.08);
+      box-shadow:0 12px 24px rgba(0,0,0,.16);
+    }
+
+    .insight-title{
+      color:#dbe8ff;
+      font-weight:900;
+      margin-bottom:8px;
+      letter-spacing:.5px;
+    }
+
+    .insight-text{
+      color:#bec8da;
+      line-height:1.65;
+      font-size:14px;
+    }
+
+    .ticker{
+      position:relative;
+      overflow:hidden;
+      border-radius:22px;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      padding:12px 0;
+    }
+
+    .ticker-track{
+      display:flex;
+      gap:32px;
+      width:max-content;
+      animation:tickerMove 26s linear infinite;
+      padding-left:20px;
+    }
+
+    .ticker-item{
+      color:#eff5ff;
+      font-weight:900;
+      letter-spacing:.5px;
+      white-space:nowrap;
+    }
+
+    .ticker-item span{
+      color:#57f2ac;
+      margin-left:8px;
+    }
+
+    @keyframes tickerMove{
+      from{transform:translateX(0)}
+      to{transform:translateX(-50%)}
+    }
+
+    .footer{
+      text-align:center;
+      color:#9ca5b5;
+      font-size:13px;
+      letter-spacing:1px;
+    }
+
+    .intro-screen{
+      position:fixed;
+      inset:0;
+      z-index:9999;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(255,214,107,.18), transparent 28%),
+        radial-gradient(circle at 20% 15%, rgba(255,214,107,.08), transparent 18%),
+        radial-gradient(circle at 80% 85%, rgba(255,185,0,.06), transparent 18%),
+        linear-gradient(135deg, #050608 0%, #0c1015 45%, #080a0d 100%);
+      transition:opacity .8s ease, visibility .8s ease;
+      overflow:hidden;
+    }
+
+    .intro-screen.hide{
+      opacity:0;
+      visibility:hidden;
+      pointer-events:none;
+    }
+
+    .intro-screen::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(45deg, rgba(255,255,255,.04) 25%, transparent 25%, transparent 50%, rgba(255,255,255,.04) 50%, rgba(255,255,255,.04) 75%, transparent 75%, transparent),
+        linear-gradient(-45deg, rgba(255,255,255,.02) 25%, transparent 25%, transparent 50%, rgba(255,255,255,.02) 50%, rgba(255,255,255,.02) 75%, transparent 75%, transparent);
+      background-size:18px 18px, 18px 18px;
+      opacity:.18;
+      mix-blend-mode:soft-light;
+      pointer-events:none;
+    }
+
+    .intro-glow{
+      position:absolute;
+      width:340px;
+      height:340px;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(255,214,107,.22), rgba(255,214,107,.06) 45%, transparent 70%);
+      filter:blur(24px);
+      animation:introPulse 2.1s ease-in-out infinite;
+      pointer-events:none;
+    }
+
+    .intro-light{
+      position:absolute;
+      top:-15%;
+      left:-35%;
+      width:42%;
+      height:140%;
+      background:linear-gradient(90deg, transparent, rgba(255,235,170,.34), rgba(255,214,107,.12), transparent);
+      transform:rotate(18deg);
+      filter:blur(10px);
+      animation:goldSweep 2.4s ease-in-out infinite;
+      pointer-events:none;
+      opacity:.95;
+    }
+
+    .intro-spark{
+      position:absolute;
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:radial-gradient(circle, #fff7dd 0%, var(--gold1) 55%, rgba(255,214,107,0) 75%);
+      box-shadow:0 0 18px rgba(255,214,107,.6);
+      animation:twinkle 2.2s ease-in-out infinite;
+    }
+
+    .intro-spark.s1{ top:24%; left:31%; animation-delay:.15s; }
+    .intro-spark.s2{ top:30%; right:32%; animation-delay:.55s; }
+    .intro-spark.s3{ bottom:28%; left:34%; animation-delay:.95s; }
+    .intro-spark.s4{ bottom:25%; right:35%; animation-delay:1.25s; }
+
+    .intro-content{
+      position:relative;
+      z-index:2;
+      text-align:center;
+      padding:24px;
+    }
+
+    .intro-logo-wrap{
+      width:220px;
+      height:220px;
+      margin:0 auto 20px;
+      border-radius:36px;
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.03)),
+        linear-gradient(135deg, rgba(255,214,107,.09), rgba(255,214,107,.02));
+      border:1px solid rgba(255,214,107,.24);
+      box-shadow:
+        0 0 34px rgba(255,214,107,.12),
+        inset 0 0 0 1px rgba(255,255,255,.04);
+      overflow:hidden;
+      animation:introLogoWrap 2.2s cubic-bezier(.2,.75,.2,1) forwards;
+    }
+
+    .intro-logo-wrap::before{
+      content:"";
+      position:absolute;
+      inset:-28%;
+      background:conic-gradient(from 0deg, transparent, rgba(255,214,107,.26), transparent 30%);
+      animation:spin 4.2s linear infinite;
+    }
+
+    .intro-logo-wrap::after{
+      content:"";
+      position:absolute;
+      inset:2px;
+      border-radius:34px;
+      background:linear-gradient(180deg, rgba(11,13,17,.96), rgba(19,22,28,.95));
+    }
+
+    .intro-logo{
+      position:relative;
+      z-index:2;
+      width:158px;
+      max-height:158px;
+      object-fit:contain;
+      filter:drop-shadow(0 0 18px rgba(255,214,107,.18));
+      animation:introLogoZoom 2.2s cubic-bezier(.2,.75,.2,1) forwards;
+    }
+
+    .intro-title{
+      position:relative;
+      font-size:42px;
+      font-weight:900;
+      letter-spacing:2px;
+      color:#fff;
+      margin-bottom:10px;
+      text-shadow:0 0 18px rgba(255,214,107,.14);
+      opacity:0;
+      transform:translateY(18px);
+      animation:introTextIn .75s ease .55s forwards;
+    }
+
+    .intro-title span{
+      position:relative;
+      display:inline-block;
+      background:linear-gradient(180deg, #fff7dc, var(--gold1) 70%, var(--gold3));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+
+    .intro-title span::after{
+      content:"";
+      position:absolute;
+      top:0;
+      left:-140%;
+      width:70%;
+      height:100%;
+      background:linear-gradient(90deg, transparent, rgba(255,255,255,.85), transparent);
+      transform:skewX(-22deg);
+      filter:blur(2px);
+      animation:textShine 1.8s ease .95s forwards;
+    }
+
+    .intro-subtitle{
+      position:relative;
+      font-size:18px;
+      color:#d8c391;
+      font-weight:700;
+      letter-spacing:1.5px;
+      opacity:0;
+      transform:translateY(16px);
+      animation:introTextIn .7s ease .82s forwards;
+    }
+
+    .intro-subtitle::after{
+      content:"";
+      position:absolute;
+      left:50%;
+      bottom:-8px;
+      width:0;
+      height:1px;
+      background:linear-gradient(90deg, transparent, var(--gold1), transparent);
+      box-shadow:0 0 14px var(--accentGlow);
+      transform:translateX(-50%);
+      animation:lineGrow .75s ease 1.18s forwards;
+    }
+
+    .intro-name{
+      margin-top:18px;
+      font-size:15px;
+      color:#9fa8b7;
+      letter-spacing:2px;
+      opacity:0;
+      transform:translateY(16px);
+      animation:introTextIn .7s ease 1.05s forwards;
+    }
+
+    @keyframes introLogoZoom{
+      0%{ transform:scale(.45); opacity:0; }
+      35%{ transform:scale(1.24); opacity:1; }
+      65%{ transform:scale(.96); opacity:1; }
+      100%{ transform:scale(1); opacity:1; }
+    }
+
+    @keyframes introLogoWrap{
+      0%{ transform:scale(.75); opacity:0; }
+      40%{ transform:scale(1.10); opacity:1; }
+      100%{ transform:scale(1); opacity:1; }
+    }
+
+    @keyframes introTextIn{
+      to{ opacity:1; transform:translateY(0); }
+    }
+
+    @keyframes introPulse{
+      0%,100%{ transform:scale(.95); opacity:.8; }
+      50%{ transform:scale(1.08); opacity:1; }
+    }
+
+    @keyframes goldSweep{
+      0%{ transform:translateX(-10%) rotate(18deg); opacity:0; }
+      20%{ opacity:1; }
+      50%{ transform:translateX(155%) rotate(18deg); opacity:.95; }
+      100%{ transform:translateX(205%) rotate(18deg); opacity:0; }
+    }
+
+    @keyframes textShine{
+      0%{ left:-140%; opacity:0; }
+      15%{ opacity:1; }
+      100%{ left:165%; opacity:0; }
+    }
+
+    @keyframes lineGrow{
+      from{ width:0; }
+      to{ width:180px; }
+    }
+
+    @keyframes twinkle{
+      0%,100%{ opacity:.25; transform:scale(.7); }
+      50%{ opacity:1; transform:scale(1.25); }
+    }
+
+    .neon-mode .brand,
+    .neon-mode .label,
+    .neon-mode .hero-small,
+    .neon-mode .hero-title span,
+    .neon-mode .stat-card strong,
+    .neon-mode .theme-btn.active{
+      text-shadow:
+        0 0 8px var(--neonInner),
+        0 0 16px var(--neonOuter),
+        0 0 28px var(--neonOuter);
+    }
+
+    .neon-mode .gold-line{
+      box-shadow:
+        0 0 10px var(--neonInner),
+        0 0 22px var(--neonOuter),
+        0 0 34px var(--neonOuter);
+    }
+
+    .neon-mode .btn:hover,
+    .neon-mode .chip:hover,
+    .neon-mode .history-item:hover,
+    .neon-mode .favorite-item:hover,
+    .neon-mode .logo-card,
+    .neon-mode .smart-chip:hover{
+      box-shadow:
+        0 0 10px var(--neonInner),
+        0 0 24px var(--neonOuter),
+        0 12px 24px rgba(0,0,0,.30);
+    }
+
+    .neon-mode .btn.gold,
+    .neon-mode .toggle-chip.active{
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.24),
+        0 0 10px var(--neonInner),
+        0 0 26px var(--neonOuter),
+        0 0 42px var(--neonOuter),
+        0 12px 22px rgba(0,0,0,.34);
+    }
+
+    .neon-mode #ekran{
+      box-shadow:
+        inset 0 0 24px rgba(255,255,255,.04),
+        0 0 0 1px var(--displayBorder),
+        0 0 16px var(--neonInner),
+        0 0 34px var(--neonOuter);
+      text-shadow:
+        0 0 6px var(--neonInner),
+        0 0 14px var(--neonOuter);
+    }
+
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:18px;
+      transform:translateX(-50%) translateY(120px);
+      padding:12px 18px;
+      border-radius:999px;
+      background:rgba(10,12,16,.92);
+      color:#fff7dc;
+      border:1px solid rgba(255,214,107,.18);
+      box-shadow:var(--shadow);
+      transition:.25s ease;
+      z-index:60;
+      backdrop-filter:blur(10px);
+      -webkit-backdrop-filter:blur(10px);
+      font-weight:800;
+    }
+
+    .toast.show{ transform:translateX(-50%) translateY(0); }
+
+    .command-palette{
+      position:fixed;
+      inset:0;
+      background:rgba(2,4,10,.55);
+      backdrop-filter:blur(10px);
+      -webkit-backdrop-filter:blur(10px);
+      z-index:70;
+      display:none;
+      align-items:flex-start;
+      justify-content:center;
+      padding-top:80px;
+    }
+
+    .command-palette.open{ display:flex; }
+
+    .palette-box{
+      width:min(760px, 92%);
+      border-radius:26px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.08);
+      box-shadow:var(--bigShadow);
+      overflow:hidden;
+    }
+
+    .palette-input{
+      width:100%;
+      border:none;
+      outline:none;
+      background:transparent;
+      color:#fff;
+      font-size:20px;
+      padding:22px 22px 16px;
+    }
+
+    .palette-hint{
+      padding:0 22px 16px;
+      color:#aeb7c8;
+      font-size:13px;
+    }
+
+    .palette-actions{
+      display:grid;
+      gap:10px;
+      padding:0 16px 16px;
+    }
+
+    .palette-action{
+      padding:16px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.04);
+      color:#edf3ff;
+      cursor:pointer;
+      transition:.16s ease;
+    }
+
+    .palette-action:hover{
+      transform:translateY(-1px);
+      background:rgba(255,255,255,.07);
+      box-shadow:0 0 18px var(--accentGlow);
+    }
+
+    @media (max-width: 1220px){
+      .main{ grid-template-columns:1fr; }
+      .chat-panel{ position:relative; top:0; min-height:auto; }
+      .left-zone{ grid-template-columns:1fr; }
+    }
+
+    @media (max-width: 1020px){
+      .hero{
+        grid-template-columns:1fr;
+      }
+      .mouse-light{
+        width:340px;
+        height:340px;
+      }
+    }
+
+    @media (max-width: 760px){
+      .topbar{ justify-content:center; }
+      .hero-stats{ grid-template-columns:1fr; }
+      .card-grid{ grid-template-columns:1fr; }
+      .chat-tools{ grid-template-columns:1fr; }
+      .sci-panel{ grid-template-columns:repeat(2,1fr); }
+    }
+
+    @media (max-width: 640px){
+      .brand{font-size:24px}
+      .hero-title{font-size:34px}
+      .logo-card{width:145px;height:145px}
+      .logo-card img{width:102px}
+      #ekran{height:84px;font-size:34px}
+      .btn{height:62px;font-size:24px}
+      .keys{gap:10px}
+      .intro-logo-wrap{width:180px;height:180px}
+      .intro-logo{width:128px;max-height:128px}
+      .intro-title{font-size:28px}
+      .intro-subtitle{font-size:15px}
+      .intro-name{font-size:13px}
+      .theme-bar{gap:8px}
+      .status-pill{width:100%; justify-content:center;}
+    }
+  </style>
+</head>
+<body>
+  <div class="intro-screen" id="introScreen">
+    <div class="intro-glow"></div>
+    <div class="intro-light"></div>
+    <div class="intro-spark s1"></div>
+    <div class="intro-spark s2"></div>
+    <div class="intro-spark s3"></div>
+    <div class="intro-spark s4"></div>
+
+    <div class="intro-content">
+      <div class="intro-logo-wrap">
+        <img src="logo.png" alt="logo" class="intro-logo">
+      </div>
+      <div class="intro-title"><span>Calculator Ultra AI</span></div>
+      <div class="intro-subtitle">İSTANBUL • TOKATLILARINDIR 60</div>
+      <div class="intro-name">Tuna Bozdemir</div>
+    </div>
+  </div>
+
+  <div class="starfield" id="starfield"></div>
+  <div class="aurora">
+    <span></span><span></span><span></span>
+  </div>
+
+  <div class="bg-lines">
+    <div class="bg-line l1"></div>
+    <div class="bg-line l2"></div>
+    <div class="bg-line l3"></div>
+    <div class="bg-line l4"></div>
+    <div class="bg-line l5"></div>
+  </div>
+
+  <div class="rings">
+    <div class="ring r1"></div>
+    <div class="ring r2"></div>
+    <div class="ring r3"></div>
+  </div>
+
+  <div class="mouse-light" id="mouseLight"></div>
+
+  <div class="glow g1"></div>
+  <div class="glow g2"></div>
+  <div class="glow g3"></div>
+
+  <div class="page">
+    <div class="theme-bar">
+      <button class="theme-btn red" data-theme="red" onclick="setTheme('red')" title="Kırmızı"></button>
+      <button class="theme-btn yellow" data-theme="yellow" onclick="setTheme('yellow')" title="Sarı"></button>
+      <button class="theme-btn blue" data-theme="blue" onclick="setTheme('blue')" title="Mavi"></button>
+      <button class="theme-btn green" data-theme="green" onclick="setTheme('green')" title="Yeşil"></button>
+      <button class="theme-btn purple" data-theme="purple" onclick="setTheme('purple')" title="Mor"></button>
+      <button class="toggle-chip" id="neonToggle" onclick="toggleNeon()">Neon Glow</button>
+      <button class="toggle-chip" id="soundToggle" onclick="toggleSound()">Sound Off</button>
+      <button class="toggle-chip" onclick="toggleCommandPalette()">Menü</button>
+    </div>
+
+    <div class="topbar">
+      <div class="brand">TUNA CALCULATOR ULTRA</div>
+      <div class="status-pills">
+        <div class="status-pill"><span class="dot"></span> Sistem Aktif</div>
+        <div class="status-pill">🕒 <span id="liveClock">00:00:00</span></div>
+        <div class="status-pill">📅 <span id="liveDate">--</span></div>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="hero-left panel carbon">
+        <div class="gold-line"></div>
+        <div>
+          <div class="hero-small">CARBON • GOLD • AI • PREMIUM</div>
+          <div class="hero-title">Yeni nesil <span>hesap makinesi</span> artık daha akıllı</div>
+          <div class="hero-desc">
+            Göz alıcı premium görünüm, canlı kur bilgileri, AI sohbeti, bilimsel mod, favori işlemler ve güçlü hareketler ile tamamen yenilenmiş deneyim.
+          </div>
+        </div>
+        <div class="hero-badges">
+          <div class="mini-badge">Canlı AI Chat</div>
+          <div class="mini-badge">Bilimsel Mod</div>
+          <div class="mini-badge">Canlı Kur Ticker</div>
+          <div class="mini-badge">Favori İşlemler</div>
+          <div class="mini-badge">Komut Paleti</div>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <small>GÖRSEL SEVİYE</small>
+            <strong>ULTRA</strong>
+          </div>
+          <div class="hero-stat">
+            <small>CHAT DESTEĞİ</small>
+            <strong>AI READY</strong>
+          </div>
+          <div class="hero-stat">
+            <small>KULLANICI HİSSİ</small>
+            <strong>PREMIUM+</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right panel carbon">
+        <div class="gold-line"></div>
+        <div class="logo-box">
+          <div class="logo-card"><img src="logo.png" alt="logo"></div>
+          <div class="logo-card"><img src="tuna.png" alt="tuna"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ticker panel carbon" style="margin-bottom:22px;">
+      <div class="gold-line"></div>
+      <div class="ticker-track" id="tickerTrack">
+        <div class="ticker-item">USD / TRY <span id="usdTry">Yükleniyor...</span></div>
+        <div class="ticker-item">EUR / TRY <span id="eurTry">Yükleniyor...</span></div>
+        <div class="ticker-item">GBP / TRY <span id="gbpTry">Yükleniyor...</span></div>
+        <div class="ticker-item">GÜNCELLEME <span id="rateDate">--</span></div>
+
+        <div class="ticker-item">USD / TRY <span id="usdTry2">Yükleniyor...</span></div>
+        <div class="ticker-item">EUR / TRY <span id="eurTry2">Yükleniyor...</span></div>
+        <div class="ticker-item">GBP / TRY <span id="gbpTry2">Yükleniyor...</span></div>
+        <div class="ticker-item">GÜNCELLEME <span id="rateDate2">--</span></div>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="left-zone">
+        <div class="panel carbon calc-panel">
+          <div class="gold-line"></div>
+          <div class="head">
+            <div class="label">PREMIUM HESAPLAMA PANELİ</div>
+            <div class="chips">
+              <button class="chip" onclick="copyResult()">Kopyala</button>
+              <button class="chip" onclick="clearAll()">Temizle</button>
+              <button class="chip" onclick="randomFormula()">Sürpriz</button>
+              <button class="chip" onclick="saveFavorite()">Favori Kaydet</button>
+            </div>
+          </div>
+
+          <div class="display-wrap">
+            <div class="display-status">
+              <div class="display-mini-chip">AI ASSIST READY</div>
+              <div class="mini-screen" id="ustSatir"></div>
+            </div>
+            <input id="ekran" type="text" value="0" readonly>
+          </div>
+
+          <div class="suggestion-bar">
+            <button class="smart-chip" onclick="setFormula('1250*18/100')">%18 KDV</button>
+            <button class="smart-chip" onclick="setFormula('9999/12')">Taksit Hesabı</button>
+            <button class="smart-chip" onclick="setFormula('3.14159265*12*12')">Daire Alanı</button>
+            <button class="smart-chip" onclick="setFormula('25000*1.36')">Kur Çarpımı</button>
+            <button class="smart-chip" onclick="setFormula('144/12')">Kolay Bölme</button>
+            <button class="smart-chip" onclick="setFormula('85*1.2')">Zamlı Fiyat</button>
+          </div>
+
+          <div class="keys">
+            <button class="btn red" onclick="clearAll()">C</button>
+            <button class="btn dark" onclick="backspace()">⌫</button>
+            <button class="btn gold" onclick="percent()">%</button>
+            <button class="btn gold" onclick="sqrtCalc()">√</button>
+            <button class="btn gold" onclick="append('/')">÷</button>
+
+            <button class="btn dark" onclick="append('7')">7</button>
+            <button class="btn dark" onclick="append('8')">8</button>
+            <button class="btn dark" onclick="append('9')">9</button>
+            <button class="btn gold" onclick="append('*')">×</button>
+            <button class="btn gold" onclick="insertPi()">π</button>
+
+            <button class="btn dark" onclick="append('4')">4</button>
+            <button class="btn dark" onclick="append('5')">5</button>
+            <button class="btn dark" onclick="append('6')">6</button>
+            <button class="btn gold" onclick="append('-')">-</button>
+            <button class="btn gold" onclick="square()">x²</button>
+
+            <button class="btn dark" onclick="append('1')">1</button>
+            <button class="btn dark" onclick="append('2')">2</button>
+            <button class="btn dark" onclick="append('3')">3</button>
+            <button class="btn gold" onclick="append('+')">+</button>
+            <button class="btn green" onclick="toggleSign()">+/-</button>
+
+            <button class="btn dark wide" onclick="append('0')">0</button>
+            <button class="btn dark" onclick="append('.')">.</button>
+            <button class="btn dark" onclick="append('00')">00</button>
+            <button class="btn green wide" onclick="calculate()">=</button>
+          </div>
+
+          <div class="sci-wrap">
+            <div class="head" style="margin-bottom:0;">
+              <div class="label">BİLİMSEL MOD</div>
+              <button class="chip" id="sciToggle" onclick="toggleScientific()">Bilimsel Mod Aç</button>
+            </div>
+
+            <div class="sci-panel" id="sciPanel">
+              <button class="btn blue sci-btn" onclick="append('(')">(</button>
+              <button class="btn blue sci-btn" onclick="append(')')">)</button>
+              <button class="btn blue sci-btn" onclick="power()">xʸ</button>
+              <button class="btn blue sci-btn" onclick="inverse()">1/x</button>
+
+              <button class="btn blue sci-btn" onclick="sinCalc()">sin</button>
+              <button class="btn blue sci-btn" onclick="cosCalc()">cos</button>
+              <button class="btn blue sci-btn" onclick="tanCalc()">tan</button>
+              <button class="btn blue sci-btn" onclick="logCalc()">log</button>
+
+              <button class="btn blue sci-btn" onclick="lnCalc()">ln</button>
+              <button class="btn blue sci-btn" onclick="factorialCalc()">n!</button>
+              <button class="btn blue sci-btn" onclick="absCalc()">|x|</button>
+              <button class="btn blue sci-btn" onclick="insertE()">e</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel carbon side-panel">
+          <div class="gold-line"></div>
+          <div class="head">
+            <div class="label">İŞLEM GEÇMİŞİ & DASHBOARD</div>
+            <button class="chip" onclick="clearHistory()">Geçmişi Sil</button>
+          </div>
+
+          <div class="history-box" id="historyBox">
+            <div class="empty">Henüz işlem yok.</div>
+          </div>
+
+          <div class="head" style="margin-top:6px;">
+            <div class="label">FAVORİLER</div>
+            <button class="chip" onclick="clearFavorites()">Favorileri Sil</button>
+          </div>
+
+          <div class="favorites-box" id="favoritesBox">
+            <div class="empty">Henüz favori yok.</div>
+          </div>
+
+          <div class="card-grid">
+            <div class="stat-card">
+              <small>TOPLAM İŞLEM</small>
+              <strong id="totalCount">0</strong>
+            </div>
+            <div class="stat-card">
+              <small>HAFIZA</small>
+              <strong id="memoryValue">0</strong>
+            </div>
+            <div class="stat-card">
+              <small>SONUÇ UZUNLUĞU</small>
+              <strong id="resultLength">1</strong>
+            </div>
+            <div class="stat-card">
+              <small>AKTİF TEMA</small>
+              <strong id="themeName">YELLOW</strong>
+            </div>
+
+            <div class="info-card">
+              <small>HIZLI TUŞLAR</small>
+              <div class="chips">
+                <button class="chip" onclick="memoryAdd()">M+</button>
+                <button class="chip" onclick="memoryRecall()">MR</button>
+                <button class="chip" onclick="memoryClear()">MC</button>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <small>ÖZEL</small>
+              <div class="chips">
+                <button class="chip" onclick="boost()">Boost</button>
+                <button class="chip" onclick="copyResult()">Sonucu Kopyala</button>
+              </div>
+            </div>
+
+            <div class="info-card" style="grid-column:span 2;">
+              <small>AKILLI İPUCU</small>
+              <div id="smartHint" style="color:#d5deed; line-height:1.6;">Sayı girmeye başla, sana akıllı öneri vereyim.</div>
+            </div>
+          </div>
+
+          <div class="footer">Klavye desteği açık • Enter = Hesapla • ESC = Temizle • Ctrl+K = Komut</div>
+        </div>
+      </div>
+
+      <div class="panel carbon chat-panel">
+        <div class="gold-line"></div>
+
+        <div class="chat-top">
+          <div class="ai-badge">
+            <span class="orb"></span>
+            TUNAX AI
+          </div>
+          <div class="chips">
+            <button class="chip" onclick="quickAsk('Bana kısa bir motivasyon ver')">Motivasyon</button>
+            <button class="chip" onclick="quickAsk('Bu hesap makinesi ile neler yapabilirim?')">Neler Yapabilir?</button>
+          </div>
+        </div>
+
+        <div class="chat-messages" id="chatMessages"></div>
+
+        <div class="chat-tools">
+          <button class="chip" onclick="quickAsk('Yüzde hesabı nasıl yapılır?')">Yüzde hesabı</button>
+          <button class="chip" onclick="quickAsk('KDV nasıl hesaplanır?')">KDV hesapla</button>
+          <button class="chip" onclick="quickAsk('Bana zor bir işlem öner')">Zor işlem öner</button>
+          <button class="chip" onclick="quickAsk('Bana premium bir slogan yaz')">Slogan üret</button>
+        </div>
+
+        <div class="chat-input-wrap">
+          <textarea class="chat-input" id="chatInput" placeholder="AI ile konuş... örnek: 125 çarpı 18, yüzde hesabı nasıl yapılır, premium slogan yaz"></textarea>
+          <button class="chat-send" onclick="sendChat()">➤</button>
+        </div>
+
+        <div class="insight-box">
+          <div class="insight-card">
+            <div class="insight-title">AI Özelliği</div>
+            <div class="insight-text">
+              AI artık yazılan bazı matematik cümlelerini anlayıp formülü hesap makinesine yerleştirebilir. Örnek: “125 çarpı 18” veya “500'ün yüzde 20'si”.
+            </div>
+          </div>
+
+          <div class="insight-card">
+            <div class="insight-title">Yeni Sürprizler</div>
+            <div class="insight-text">
+              Bilimsel mod, favori kaydetme, komut paleti ve kalıcı geçmiş ile site artık sadece güzel değil; daha işlevsel ve daha profesyonel görünüyor.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="command-palette" id="commandPalette">
+    <div class="palette-box">
+      <input class="palette-input" id="paletteInput" placeholder="Hızlı komut yaz... örnek: yüzde, bilimsel, usd, temizle">
+      <div class="palette-hint">Menü ile açılır. Enter ile ilk uygun işlemi çalıştırır.</div>
+      <div class="palette-actions" id="paletteActions">
+        <div class="palette-action" onclick="paletteRun('scientific')">Bilimsel modu aç / kapat</div>
+        <div class="palette-action" onclick="paletteRun('favorite')">Mevcut işlemi favorilere kaydet</div>
+        <div class="palette-action" onclick="paletteRun('clear')">Ekranı temizle</div>
+        <div class="palette-action" onclick="paletteRun('usd')">USD kurunu ekrana bas</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const ekran = document.getElementById("ekran");
+    const ustSatir = document.getElementById("ustSatir");
+    const historyBox = document.getElementById("historyBox");
+    const favoritesBox = document.getElementById("favoritesBox");
+    const totalCount = document.getElementById("totalCount");
+    const memoryValue = document.getElementById("memoryValue");
+    const resultLength = document.getElementById("resultLength");
+    const themeName = document.getElementById("themeName");
+    const toast = document.getElementById("toast");
+    const introScreen = document.getElementById("introScreen");
+    const mouseLight = document.getElementById("mouseLight");
+    const neonToggle = document.getElementById("neonToggle");
+    const soundToggle = document.getElementById("soundToggle");
+    const themeButtons = document.querySelectorAll(".theme-btn");
+    const smartHint = document.getElementById("smartHint");
+    const liveClock = document.getElementById("liveClock");
+    const liveDate = document.getElementById("liveDate");
+    const starfield = document.getElementById("starfield");
+    const chatMessages = document.getElementById("chatMessages");
+    const chatInput = document.getElementById("chatInput");
+    const sciPanel = document.getElementById("sciPanel");
+    const sciToggle = document.getElementById("sciToggle");
+    const commandPalette = document.getElementById("commandPalette");
+    const paletteInput = document.getElementById("paletteInput");
+
+    let expression = "";
+    let history = [];
+    let favorites = [];
+    let memory = 0;
+    let currentTheme = "yellow";
+    let neonMode = false;
+    let soundOn = false;
+    let scientificMode = false;
+
+    function animateDisplay(){
+      ekran.classList.remove("display-flip");
+      void ekran.offsetWidth;
+      ekran.classList.add("display-flip");
+    }
+
+    function updateDisplay(animate = true){
+      ekran.value = expression || "0";
+      resultLength.textContent = String((ekran.value || "0").length);
+      updateSmartHint();
+      if(animate) animateDisplay();
+    }
+
+    function showToast(text){
+      toast.textContent = text;
+      toast.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 1600);
+    }
+
+    function playClick(){
+      if(!soundOn) return;
+      try{
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = 520;
+        gain.gain.value = 0.02;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.08);
+        osc.stop(ctx.currentTime + 0.08);
+      }catch(err){}
+    }
+
+    function savePersistent(){
+      localStorage.setItem("tunaCalcHistory", JSON.stringify(history));
+      localStorage.setItem("tunaCalcFavorites", JSON.stringify(favorites));
+      localStorage.setItem("tunaCalcMemory", String(memory));
+      localStorage.setItem("tunaCalcScientific", scientificMode ? "1" : "0");
+    }
+
+    function loadPersistent(){
+      try{
+        history = JSON.parse(localStorage.getItem("tunaCalcHistory") || "[]");
+        favorites = JSON.parse(localStorage.getItem("tunaCalcFavorites") || "[]");
+        memory = Number(localStorage.getItem("tunaCalcMemory") || "0");
+        scientificMode = localStorage.getItem("tunaCalcScientific") === "1";
+      }catch(err){
+        history = [];
+        favorites = [];
+        memory = 0;
+        scientificMode = false;
+      }
+    }
+
+    function append(value){
+      playClick();
+      if(ekran.value === "Hata") expression = "";
+
+      const ops = ["+","-","*","/"];
+      const last = expression.slice(-1);
+
+      if(ops.includes(value) && ops.includes(last)){
+        expression = expression.slice(0,-1) + value;
+        updateDisplay();
+        return;
+      }
+
+      if(value === "."){
+        const currentPart = expression.split(/[\+\-\*\/]/).pop();
+        if(currentPart.includes(".")) return;
+        if(currentPart === "") value = "0.";
+      }
+
+      if(expression === "0" && !isNaN(value)) expression = value;
+      else expression += value;
+
+      updateDisplay();
+    }
+
+    function safeEval(expr){
+      return Function('"use strict"; return (' + expr + ')')();
+    }
+
+    function calculate(){
+      playClick();
+      if(!expression) return;
+      try{
+        const exp = expression;
+        const result = safeEval(expression);
+        if(!isFinite(result)) throw new Error();
+        expression = String(result);
+        ustSatir.textContent = exp + " =";
+        addHistory(exp, expression);
+        updateDisplay();
+        smartHint.textContent = "Son işlem başarıyla hesaplandı. İstersen geçmişten tekrar kullanabilirsin.";
+      }catch{
+        ekran.value = "Hata";
+        expression = "";
+        ustSatir.textContent = "Geçersiz işlem";
+        smartHint.textContent = "Geçersiz bir ifade girdin. Operatörleri kontrol et.";
+      }
+    }
+
+    function clearAll(){
+      playClick();
+      expression = "";
+      ustSatir.textContent = "";
+      updateDisplay();
+    }
+
+    function backspace(){
+      playClick();
+      if(ekran.value === "Hata"){
+        clearAll();
+        return;
+      }
+      expression = expression.slice(0,-1);
+      updateDisplay();
+    }
+
+    function percent(){
+      playClick();
+      try{
+        if(!expression) return;
+        const val = safeEval(expression) / 100;
+        ustSatir.textContent = expression + " %";
+        expression = String(val);
+        updateDisplay();
+      }catch{
+        ekran.value = "Hata";
+        expression = "";
+      }
+    }
+
+    function sqrtCalc(){
+      playClick();
+      try{
+        if(!expression) return;
+        const val = Math.sqrt(safeEval(expression));
+        if(!isFinite(val)) throw new Error();
+        ustSatir.textContent = "√(" + expression + ")";
+        expression = String(val);
+        updateDisplay();
+      }catch{
+        ekran.value = "Hata";
+        expression = "";
+      }
+    }
+
+    function square(){
+      playClick();
+      try{
+        if(!expression) return;
+        const val = safeEval(expression);
+        const result = val * val;
+        ustSatir.textContent = "(" + expression + ")²";
+        expression = String(result);
+        updateDisplay();
+      }catch{
+        ekran.value = "Hata";
+        expression = "";
+      }
+    }
+
+    function power(){
+      playClick();
+      append("**");
+      ustSatir.textContent = "Üs alma modu";
+    }
+
+    function inverse(){
+      playClick();
+      try{
+        if(!expression) return;
+        const val = safeEval(expression);
+        if(val === 0) throw new Error();
+        expression = String(1 / val);
+        ustSatir.textContent = "1/(" + val + ")";
+        updateDisplay();
+      }catch{
+        ekran.value = "Hata";
+        expression = "";
+      }
+    }
+
+    function sinCalc(){
+      playClick();
+      applyMathFunc("sin");
+    }
+
+    function cosCalc(){
+      playClick();
+      applyMathFunc("cos");
+    }
+
+    function tanCalc(){
+      playClick();
+      applyMathFunc("tan");
+    }
+
+    function logCalc(){
+      playClick();
+      try{
+        if(!expression) return;
+        const val = safeEval(expression);
+        if(val <= 0) throw new Error();
+        expression = String(Math.log10(val));
+        ustSatir.textContent = "log(" + val + ")";
+        updateDisplay();
+      }catch{
+        ekran.value = "Hata";
+        expression = "";
+      }
+    }
+
+    function lnCalc(){
+      playClick();
+      try{
+        if(!expression) return;
+        const val = safeEval(expression);
+        if(val <= 0) throw new Error();
+        expression = String(Math.log(val));
+        ustSatir.textContent = "ln(" + val + ")";
+        updateDisplay();
+      }catch{
+        ekran.value = "Hata";
+        expression = "";
+      }
+    }
+
+    function absCalc(){
+      playClick();
+      try{
+        if(!expression) return;
+        const val = safeEval(expression);
+        expression = String(Math.abs(val));
+        ustSatir.textContent = "| " + val + " |";
+        updateDisplay();
+      }catch{
+        ekran.value = "Hata";
+        expression = "";
+      }
+    }
+
+    function factorialCalc(){
+      playClick();
+      try{
+        if(!expression) return;
+        let val = safeEval(expression);
+        if(val < 0 || !Number.isInteger(val) || val > 170) throw new Error();
+        let r = 1;
+        for(let i=2;i<=val;i++) r *= i;
+        ustSatir.textContent = val + "!";
+        expression = String(r);
+        updateDisplay();
+      }catch{
+        ekran.value = "Hata";
+        expression = "";
+      }
+    }
+
+    function applyMathFunc(type){
+      try{
+        if(!expression) return;
+        const val = safeEval(expression);
+        const rad = val * (Math.PI / 180);
+        let res = 0;
+        if(type === "sin") res = Math.sin(rad);
+        if(type === "cos") res = Math.cos(rad);
+        if(type === "tan") res = Math.tan(rad);
+        expression = String(Number(res.toFixed(10)));
+        ustSatir.textContent = type + "(" + val + "°)";
+        updateDisplay();
+      }catch{
+        ekran.value = "Hata";
+        expression = "";
+      }
+    }
+
+    function toggleSign(){
+      playClick();
+      try{
+        if(!expression) return;
+        const result = safeEval(expression) * -1;
+        ustSatir.textContent = "İşaret değişti";
+        expression = String(result);
+        updateDisplay();
+      }catch{
+        ekran.value = "Hata";
+        expression = "";
+      }
+    }
+
+    function insertPi(){
+      playClick();
+      if(expression && /[0-9)]$/.test(expression)) expression += "*";
+      expression += Math.PI.toFixed(8);
+      updateDisplay();
+    }
+
+    function insertE(){
+      playClick();
+      if(expression && /[0-9)]$/.test(expression)) expression += "*";
+      expression += Math.E.toFixed(8);
+      updateDisplay();
+    }
+
+    function addHistory(exp, res){
+      history.unshift({exp,res});
+      if(history.length > 20) history.pop();
+      savePersistent();
+      renderHistory();
+    }
+
+    function renderHistory(){
+      totalCount.textContent = history.length;
+      if(history.length === 0){
+        historyBox.innerHTML = '<div class="empty">Henüz işlem yok.</div>';
+        return;
+      }
+
+      historyBox.innerHTML = history.map((item, index) => `
+        <div class="history-item" onclick="useHistory(${index})">
+          <div class="history-exp">${escapeHtml(item.exp)}</div>
+          <div class="history-res">${escapeHtml(item.res)}</div>
+        </div>
+      `).join("");
+    }
+
+    function useHistory(index){
+      playClick();
+      expression = history[index].res;
+      ustSatir.textContent = history[index].exp + " =";
+      updateDisplay();
+      showToast("Geçmişten getirildi");
+    }
+
+    function clearHistory(){
+      playClick();
+      history = [];
+      savePersistent();
+      renderHistory();
+      showToast("Geçmiş temizlendi");
+    }
+
+    function saveFavorite(){
+      playClick();
+      const exp = ustSatir.textContent ? ustSatir.textContent.replace(/\s*=$/, "") : expression;
+      const res = ekran.value;
+      if(!res || res === "0" || res === "Hata"){
+        showToast("Kaydedilecek sonuç yok");
+        return;
+      }
+      favorites.unshift({exp: exp || res, res});
+      if(favorites.length > 20) favorites.pop();
+      savePersistent();
+      renderFavorites();
+      showToast("Favorilere eklendi");
+    }
+
+    function renderFavorites(){
+      if(favorites.length === 0){
+        favoritesBox.innerHTML = '<div class="empty">Henüz favori yok.</div>';
+        return;
+      }
+
+      favoritesBox.innerHTML = favorites.map((item, index) => `
+        <div class="favorite-item">
+          <div class="favorite-exp">${escapeHtml(item.exp)}</div>
+          <div class="favorite-res">${escapeHtml(item.res)}</div>
+          <div class="favorite-actions">
+            <button class="mini-action" onclick="useFavorite(${index})">Kullan</button>
+            <button class="mini-action" onclick="deleteFavorite(${index})">Sil</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function useFavorite(index){
+      playClick();
+      expression = favorites[index].res;
+      ustSatir.textContent = favorites[index].exp + " =";
+      updateDisplay();
+      showToast("Favoriden getirildi");
+    }
+
+    function deleteFavorite(index){
+      playClick();
+      favorites.splice(index,1);
+      savePersistent();
+      renderFavorites();
+      showToast("Favori silindi");
+    }
+
+    function clearFavorites(){
+      playClick();
+      favorites = [];
+      savePersistent();
+      renderFavorites();
+      showToast("Favoriler temizlendi");
+    }
+
+    function memoryAdd(){
+      playClick();
+      try{
+        memory += Number(safeEval(expression || "0"));
+        updateMemoryUI();
+        savePersistent();
+        showToast("Hafızaya eklendi");
+      }catch{
+        showToast("Geçersiz sayı");
+      }
+    }
+
+    function memoryRecall(){
+      playClick();
+      expression = String(memory);
+      ustSatir.textContent = "Hafızadan getirildi";
+      updateDisplay();
+      showToast("Hafıza çağrıldı");
+    }
+
+    function memoryClear(){
+      playClick();
+      memory = 0;
+      updateMemoryUI();
+      savePersistent();
+      showToast("Hafıza temizlendi");
+    }
+
+    function updateMemoryUI(){
+      memoryValue.textContent = formatNumber(memory);
+    }
+
+    function formatNumber(num){
+      if(!isFinite(num)) return "0";
+      const abs = Math.abs(num);
+      if(abs >= 1000000) return num.toExponential(2);
+      return String(Number(num.toFixed(6)));
+    }
+
+    async function copyResult(){
+      playClick();
+      try{
+        await navigator.clipboard.writeText(ekran.value);
+        showToast("Sonuç kopyalandı");
+      }catch{
+        showToast("Kopyalama başarısız");
+      }
+    }
+
+    function boost(){
+      playClick();
+      document.querySelectorAll(".logo-card").forEach(card => {
+        card.style.transform = "scale(1.06) rotateX(6deg)";
+        setTimeout(() => {
+          card.style.transform = "";
+        }, 320);
+      });
+
+      document.querySelectorAll(".btn.gold").forEach(btn => {
+        btn.style.filter = "brightness(1.14)";
+        setTimeout(() => {
+          btn.style.filter = "";
+        }, 350);
+      });
+
+      ekran.style.transform = "scale(1.025)";
+      setTimeout(() => {
+        ekran.style.transform = "";
+      }, 220);
+
+      showToast("Boost aktif");
+    }
+
+    function randomFormula(){
+      playClick();
+      const formulas = [
+        "1250*18/100",
+        "9999/12",
+        "sqrt(144)",
+        "3.14*12*12",
+        "85*1.2",
+        "25000/7",
+        "45*45",
+        "1000-(1000*17/100)",
+        "(125*8)+42",
+        "((1500/3)*1.18)-27"
+      ];
+      const selected = formulas[Math.floor(Math.random()*formulas.length)];
+
+      if(selected.startsWith("sqrt(")){
+        expression = selected.replace("sqrt(", "").replace(")", "");
+        sqrtCalc();
+      }else{
+        expression = selected;
+        ustSatir.textContent = "Sürpriz işlem";
+        updateDisplay();
+      }
+
+      showToast("Sürpriz işlem yüklendi");
+    }
+
+    function setFormula(value){
+      playClick();
+      expression = value;
+      ustSatir.textContent = "Hazır formül";
+      updateDisplay();
+      showToast("Formül yerleştirildi");
+    }
+
+    function toggleScientific(){
+      playClick();
+      scientificMode = !scientificMode;
+      sciPanel.classList.toggle("open", scientificMode);
+      sciToggle.textContent = scientificMode ? "Bilimsel Mod Kapat" : "Bilimsel Mod Aç";
+      savePersistent();
+      showToast(scientificMode ? "Bilimsel mod açıldı" : "Bilimsel mod kapatıldı");
+    }
+
+    function escapeHtml(text){
+      return String(text)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    function applyActiveThemeButton(theme){
+      themeButtons.forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.theme === theme);
+      });
+      themeName.textContent = theme.toUpperCase();
+    }
+
+    function saveThemeState(){
+      localStorage.setItem("tunaCalcTheme", currentTheme);
+      localStorage.setItem("tunaCalcNeon", neonMode ? "1" : "0");
+      localStorage.setItem("tunaCalcSound", soundOn ? "1" : "0");
+    }
+
+    function setTheme(theme, save = true){
+      const root = document.documentElement;
+      currentTheme = theme;
+
+      if(theme === "red"){
+        root.style.setProperty("--gold1", "#ff9d9d");
+        root.style.setProperty("--gold2", "#d93a3a");
+        root.style.setProperty("--gold3", "#8f1d1d");
+        root.style.setProperty("--bgA", "#100808");
+        root.style.setProperty("--bgB", "#181010");
+        root.style.setProperty("--bgC", "#120909");
+        root.style.setProperty("--accentSoft", "rgba(255,120,120,.16)");
+        root.style.setProperty("--accentSoft2", "rgba(255,80,80,.08)");
+        root.style.setProperty("--accentGlow", "rgba(255,120,120,.35)");
+        root.style.setProperty("--accentLine", "rgba(255,140,140,.85)");
+        root.style.setProperty("--panelAccent1", "rgba(255,120,120,.07)");
+        root.style.setProperty("--panelAccent2", "rgba(255,120,120,.015)");
+        root.style.setProperty("--chipBorder", "rgba(255,120,120,.16)");
+        root.style.setProperty("--panelBorder", "rgba(255,120,120,.18)");
+        root.style.setProperty("--goldBorder", "rgba(255,120,120,.22)");
+        root.style.setProperty("--displayBorder", "rgba(255,120,120,.12)");
+        root.style.setProperty("--mouseGlow", "rgba(255,120,120,.12)");
+        root.style.setProperty("--goldBtn1", "#ffc3c3");
+        root.style.setProperty("--goldBtn2", "#e25c5c");
+        root.style.setProperty("--goldBtn3", "#8f1d1d");
+        root.style.setProperty("--neonInner", "rgba(255,120,120,.45)");
+        root.style.setProperty("--neonOuter", "rgba(255,80,80,.35)");
+      }
+
+      if(theme === "yellow"){
+        root.style.setProperty("--gold1", "#ffd66b");
+        root.style.setProperty("--gold2", "#c79a2b");
+        root.style.setProperty("--gold3", "#8e6715");
+        root.style.setProperty("--bgA", "#050607");
+        root.style.setProperty("--bgB", "#0b0d11");
+        root.style.setProperty("--bgC", "#11141b");
+        root.style.setProperty("--accentSoft", "rgba(255,214,107,.16)");
+        root.style.setProperty("--accentSoft2", "rgba(255,185,0,.08)");
+        root.style.setProperty("--accentGlow", "rgba(255,214,107,.35)");
+        root.style.setProperty("--accentLine", "rgba(255,214,107,.85)");
+        root.style.setProperty("--panelAccent1", "rgba(255,214,107,.07)");
+        root.style.setProperty("--panelAccent2", "rgba(255,214,107,.015)");
+        root.style.setProperty("--chipBorder", "rgba(255,214,107,.14)");
+        root.style.setProperty("--panelBorder", "rgba(255,214,107,.18)");
+        root.style.setProperty("--goldBorder", "rgba(255,214,107,.22)");
+        root.style.setProperty("--displayBorder", "rgba(255,214,107,.10)");
+        root.style.setProperty("--mouseGlow", "rgba(255,214,107,.12)");
+        root.style.setProperty("--goldBtn1", "#f8db7c");
+        root.style.setProperty("--goldBtn2", "#bf8f27");
+        root.style.setProperty("--goldBtn3", "#865f12");
+        root.style.setProperty("--neonInner", "rgba(255,214,107,.45)");
+        root.style.setProperty("--neonOuter", "rgba(255,185,0,.35)");
+      }
+
+      if(theme === "blue"){
+        root.style.setProperty("--gold1", "#8bc5ff");
+        root.style.setProperty("--gold2", "#3d7de0");
+        root.style.setProperty("--gold3", "#224e99");
+        root.style.setProperty("--bgA", "#07101a");
+        root.style.setProperty("--bgB", "#0d1623");
+        root.style.setProperty("--bgC", "#09111b");
+        root.style.setProperty("--accentSoft", "rgba(120,180,255,.16)");
+        root.style.setProperty("--accentSoft2", "rgba(70,140,255,.08)");
+        root.style.setProperty("--accentGlow", "rgba(120,180,255,.35)");
+        root.style.setProperty("--accentLine", "rgba(140,200,255,.85)");
+        root.style.setProperty("--panelAccent1", "rgba(120,180,255,.07)");
+        root.style.setProperty("--panelAccent2", "rgba(120,180,255,.015)");
+        root.style.setProperty("--chipBorder", "rgba(120,180,255,.16)");
+        root.style.setProperty("--panelBorder", "rgba(120,180,255,.18)");
+        root.style.setProperty("--goldBorder", "rgba(120,180,255,.22)");
+        root.style.setProperty("--displayBorder", "rgba(120,180,255,.10)");
+        root.style.setProperty("--mouseGlow", "rgba(120,180,255,.12)");
+        root.style.setProperty("--goldBtn1", "#b9dcff");
+        root.style.setProperty("--goldBtn2", "#5b92ea");
+        root.style.setProperty("--goldBtn3", "#224e99");
+        root.style.setProperty("--neonInner", "rgba(120,180,255,.45)");
+        root.style.setProperty("--neonOuter", "rgba(70,140,255,.35)");
+      }
+
+      if(theme === "green"){
+        root.style.setProperty("--gold1", "#8ff0b8");
+        root.style.setProperty("--gold2", "#33b56d");
+        root.style.setProperty("--gold3", "#1d7b49");
+        root.style.setProperty("--bgA", "#07120d");
+        root.style.setProperty("--bgB", "#0d1913");
+        root.style.setProperty("--bgC", "#08100c");
+        root.style.setProperty("--accentSoft", "rgba(90,235,150,.16)");
+        root.style.setProperty("--accentSoft2", "rgba(40,190,110,.08)");
+        root.style.setProperty("--accentGlow", "rgba(90,235,150,.35)");
+        root.style.setProperty("--accentLine", "rgba(120,245,175,.85)");
+        root.style.setProperty("--panelAccent1", "rgba(90,235,150,.07)");
+        root.style.setProperty("--panelAccent2", "rgba(90,235,150,.015)");
+        root.style.setProperty("--chipBorder", "rgba(90,235,150,.16)");
+        root.style.setProperty("--panelBorder", "rgba(90,235,150,.18)");
+        root.style.setProperty("--goldBorder", "rgba(90,235,150,.22)");
+        root.style.setProperty("--displayBorder", "rgba(90,235,150,.10)");
+        root.style.setProperty("--mouseGlow", "rgba(90,235,150,.12)");
+        root.style.setProperty("--goldBtn1", "#b9ffd2");
+        root.style.setProperty("--goldBtn2", "#43c47d");
+        root.style.setProperty("--goldBtn3", "#1d7b49");
+        root.style.setProperty("--neonInner", "rgba(90,235,150,.45)");
+        root.style.setProperty("--neonOuter", "rgba(40,190,110,.35)");
+      }
+
+      if(theme === "purple"){
+        root.style.setProperty("--gold1", "#d1a7ff");
+        root.style.setProperty("--gold2", "#8a49da");
+        root.style.setProperty("--gold3", "#5a249d");
+        root.style.setProperty("--bgA", "#0d0815");
+        root.style.setProperty("--bgB", "#151021");
+        root.style.setProperty("--bgC", "#0c0914");
+        root.style.setProperty("--accentSoft", "rgba(180,120,255,.16)");
+        root.style.setProperty("--accentSoft2", "rgba(150,70,255,.08)");
+        root.style.setProperty("--accentGlow", "rgba(180,120,255,.35)");
+        root.style.setProperty("--accentLine", "rgba(210,160,255,.85)");
+        root.style.setProperty("--panelAccent1", "rgba(180,120,255,.07)");
+        root.style.setProperty("--panelAccent2", "rgba(180,120,255,.015)");
+        root.style.setProperty("--chipBorder", "rgba(180,120,255,.16)");
+        root.style.setProperty("--panelBorder", "rgba(180,120,255,.18)");
+        root.style.setProperty("--goldBorder", "rgba(180,120,255,.22)");
+        root.style.setProperty("--displayBorder", "rgba(180,120,255,.10)");
+        root.style.setProperty("--mouseGlow", "rgba(180,120,255,.12)");
+        root.style.setProperty("--goldBtn1", "#e4c8ff");
+        root.style.setProperty("--goldBtn2", "#9b63df");
+        root.style.setProperty("--goldBtn3", "#5a249d");
+        root.style.setProperty("--neonInner", "rgba(180,120,255,.45)");
+        root.style.setProperty("--neonOuter", "rgba(150,70,255,.35)");
+      }
+
+      applyActiveThemeButton(theme);
+      if(save) saveThemeState();
+    }
+
+    function toggleNeon(save = true){
+      neonMode = !neonMode;
+      document.body.classList.toggle("neon-mode", neonMode);
+      neonToggle.classList.toggle("active", neonMode);
+      neonToggle.textContent = neonMode ? "Neon Glow Açık" : "Neon Glow Kapalı";
+      if(save) saveThemeState();
+    }
+
+    function toggleSound(save = true){
+      soundOn = !soundOn;
+      soundToggle.classList.toggle("active", soundOn);
+      soundToggle.textContent = soundOn ? "Ses Açık" : "Ses Kapalı";
+      showToast(soundOn ? "Ses aktif" : "Ses kapalı");
+      if(save) saveThemeState();
+    }
+
+    function applySavedTheme(){
+      const savedTheme = localStorage.getItem("tunaCalcTheme") || "yellow";
+      const savedNeon = localStorage.getItem("tunaCalcNeon") === "1";
+      const savedSound = localStorage.getItem("tunaCalcSound") === "1";
+      setTheme(savedTheme, false);
+
+      neonMode = false;
+      document.body.classList.remove("neon-mode");
+      neonToggle.classList.remove("active");
+      neonToggle.textContent = "Neon Glow";
+      if(savedNeon) toggleNeon(false);
+
+      soundOn = false;
+      soundToggle.classList.remove("active");
+      soundToggle.textContent = "Sound Off";
+      if(savedSound) toggleSound(false);
+    }
+
+    function updateClock(){
+      const now = new Date();
+      liveClock.textContent = now.toLocaleTimeString("tr-TR");
+      liveDate.textContent = now.toLocaleDateString("tr-TR", {
+        day:"2-digit",
+        month:"long",
+        year:"numeric"
+      });
+    }
+
+    function createStars(){
+      const count = 55;
+      for(let i=0;i<count;i++){
+        const s = document.createElement("span");
+        s.className = "star";
+        const size = Math.random()*2.6 + .8;
+        s.style.width = size + "px";
+        s.style.height = size + "px";
+        s.style.left = Math.random()*100 + "%";
+        s.style.top = Math.random()*100 + "%";
+        s.style.animationDuration = (1.8 + Math.random()*4) + "s";
+        s.style.animationDelay = (-Math.random()*4) + "s";
+        starfield.appendChild(s);
+      }
+    }
+
+    async function fetchLiveRates(){
+      try{
+        const [usdRes, eurRes, gbpRes] = await Promise.all([
+          fetch("https://api.frankfurter.app/latest?from=USD&to=TRY"),
+          fetch("https://api.frankfurter.app/latest?from=EUR&to=TRY"),
+          fetch("https://api.frankfurter.app/latest?from=GBP&to=TRY")
+        ]);
+
+        if(!usdRes.ok || !eurRes.ok || !gbpRes.ok){
+          throw new Error("Kur verisi alınamadı");
+        }
+
+        const usdData = await usdRes.json();
+        const eurData = await eurRes.json();
+        const gbpData = await gbpRes.json();
+
+        const usd = Number(usdData.rates.TRY).toFixed(4);
+        const eur = Number(eurData.rates.TRY).toFixed(4);
+        const gbp = Number(gbpData.rates.TRY).toFixed(4);
+        const dateText = usdData.date || "--";
+
+        document.getElementById("usdTry").textContent = usd;
+        document.getElementById("eurTry").textContent = eur;
+        document.getElementById("gbpTry").textContent = gbp;
+        document.getElementById("rateDate").textContent = dateText;
+
+        document.getElementById("usdTry2").textContent = usd;
+        document.getElementById("eurTry2").textContent = eur;
+        document.getElementById("gbpTry2").textContent = gbp;
+        document.getElementById("rateDate2").textContent = dateText;
+      }catch(error){
+        document.getElementById("usdTry").textContent = "Hata";
+        document.getElementById("eurTry").textContent = "Hata";
+        document.getElementById("gbpTry").textContent = "Hata";
+        document.getElementById("rateDate").textContent = "Bağlantı yok";
+
+        document.getElementById("usdTry2").textContent = "Hata";
+        document.getElementById("eurTry2").textContent = "Hata";
+        document.getElementById("gbpTry2").textContent = "Hata";
+        document.getElementById("rateDate2").textContent = "Bağlantı yok";
+      }
+    }
+
+    function updateSmartHint(){
+      const value = expression || ekran.value || "";
+      if(!value || value === "0"){
+        smartHint.textContent = "Sayı girmeye başla, sana akıllı öneri vereyim.";
+        return;
+      }
+
+      if(value.includes("%")){
+        smartHint.textContent = "Yüzde işlemlerinde önce sayıyı girip sonra % tuşunu kullanabilirsin.";
+        return;
+      }
+
+      if(value.includes("*") && value.includes("+")){
+        smartHint.textContent = "Çarpma ve toplama birlikte kullanılıyor. Öncelik sırası otomatik uygulanır.";
+        return;
+      }
+
+      if(value.includes("/")){
+        smartHint.textContent = "Bölme işlemi aktif. Sıfıra bölme yapmamaya dikkat et.";
+        return;
+      }
+
+      if(value.includes(".")){
+        smartHint.textContent = "Ondalıklı sayı kullanıyorsun. Bu panel ondalıkları destekler.";
+        return;
+      }
+
+      if(value.includes("**")){
+        smartHint.textContent = "Üs alma kullanıyorsun. Bu güçlü bir bilimsel işlem.";
+        return;
+      }
+
+      if(!isNaN(Number(value))){
+        smartHint.textContent = "Şu an tek bir sayı girdin. Kare, kök, yüzde, log veya işaret değişimi deneyebilirsin.";
+        return;
+      }
+
+      smartHint.textContent = "İşlem hazır görünüyor. Enter veya = ile sonucu alabilirsin.";
+    }
+
+    function tryParseFormulaFromText(text){
+      let t = text.toLowerCase().trim();
+      t = t.replaceAll(",", ".");
+      t = t.replace(/çarpı|kere/g, "*");
+      t = t.replace(/bölü|böl/g, "/");
+      t = t.replace(/artı|topla/g, "+");
+      t = t.replace(/eksi|çıkar/g, "-");
+      t = t.replace(/\s+/g, " ");
+
+      if(/^\d+(\.\d+)?\s*[\+\-\*\/]\s*\d+(\.\d+)?$/.test(t.replace(/\s/g,""))){
+        return t.replace(/\s/g,"");
+      }
+
+      const percentMatch = t.match(/(\d+(\.\d+)?)\s*(sayısının)?\s*yüzde\s*(\d+(\.\d+)?)/);
+      if(percentMatch){
+        return `${percentMatch[1]}*${percentMatch[4]}/100`;
+      }
+
+      return null;
+    }
+
+    function detectMathQuestion(text){
+      const clean = text.toLowerCase().replace(",", ".").trim();
+      const nums = clean.match(/-?\d+(\.\d+)?/g);
+      if(!nums) return null;
+
+      if(clean.includes("topla") || clean.includes("artı") || clean.includes("+")){
+        if(nums.length >= 2){
+          const result = Number(nums[0]) + Number(nums[1]);
+          return `${nums[0]} + ${nums[1]} = ${result}`;
+        }
+      }
+
+      if(clean.includes("çıkar") || clean.includes("eksi") || clean.includes("-")){
+        if(nums.length >= 2){
+          const result = Number(nums[0]) - Number(nums[1]);
+          return `${nums[0]} - ${nums[1]} = ${result}`;
+        }
+      }
+
+      if(clean.includes("çarp") || clean.includes("kere") || clean.includes("*")){
+        if(nums.length >= 2){
+          const result = Number(nums[0]) * Number(nums[1]);
+          return `${nums[0]} × ${nums[1]} = ${result}`;
+        }
+      }
+
+      if(clean.includes("böl") || clean.includes("/")){
+        if(nums.length >= 2){
+          if(Number(nums[1]) === 0) return "Sıfıra bölme yapılamaz.";
+          const result = Number(nums[0]) / Number(nums[1]);
+          return `${nums[0]} ÷ ${nums[1]} = ${result}`;
+        }
+      }
+
+      if(clean.includes("yüzde") && nums.length >= 2){
+        const result = Number(nums[0]) * Number(nums[1]) / 100;
+        return `${nums[0]} sayısının %${nums[1]} değeri ${result}`;
+      }
+
+      if(clean.includes("kök") && nums.length >= 1){
+        const result = Math.sqrt(Number(nums[0]));
+        return `${nums[0]} sayısının karekökü ${result}`;
+      }
+
+      return null;
+    }
+
+    function getAIReply(text){
+      const t = text.toLowerCase().trim();
+      const formula = tryParseFormulaFromText(text);
+      const mathResult = detectMathQuestion(text);
+
+      if(formula){
+        expression = formula;
+        updateDisplay();
+        ustSatir.textContent = "AI formülü yerleştirdi";
+        return `İfadeyi hesap makinesine yerleştirdim:\n${formula}\n\nİstersen şimdi = tuşuna basabilirsin.`;
+      }
+
+      if(mathResult) return `Hemen hesapladım:\n${mathResult}\n\nİstersen bunu direkt ekrana da yazdırabilirim.`;
+
+      if(t.includes("merhaba") || t.includes("selam")){
+        return "Merhaba, ben TUNAX AI.\nBurada hem sohbet edebilir hem de hesap konusunda hızlı yardım alabilirsin.";
+      }
+
+      if(t.includes("neler yapabil") || t.includes("ne yapıyorsun")){
+        return "Şunları yapabiliyorum:\n- Hesap anlatımı\n- Yüzde / KDV mantığı\n- Kısa motivasyon\n- Formül önerisi\n- Hesap makinesine ifade yerleştirme";
+      }
+
+      if(t.includes("kdv")){
+        return "KDV hesabı için formül:\nNet fiyat × KDV oranı / 100\nÖrnek:\n1000 × 20 / 100 = 200\nBrüt fiyat = 1200";
+      }
+
+      if(t.includes("yüzde hesabı")){
+        return "Yüzde hesabı için:\nSayı × yüzde / 100\nÖrnek:\n500 sayısının %18'i = 500 × 18 / 100 = 90";
+      }
+
+      if(t.includes("motivasyon")){
+        return "Hazır mısın? Çünkü bu tasarım artık sıradan değil.\nSen sadece hesap makinesi yapmıyorsun, kullanıcıyı içine çeken dijital bir vitrin yapıyorsun.";
+      }
+
+      if(t.includes("zor bir işlem")){
+        return "Bunu dene:\n(1250*18/100)+((4800/6)*1.2)-75\nİstersen bunu direkt hesap makinesine de ekleyebilirim.";
+      }
+
+      if(t.includes("slogan")){
+        return "Birkaç premium slogan önerisi:\n1. Hesaplamanın lüks hali.\n2. Sayıların premium yüzü.\n3. Güç, şıklık ve zeka tek ekranda.";
+      }
+
+      if(t.includes("tasarım") || t.includes("görünüş")){
+        return "Bu sürümde seni öne çıkaran şey, sadece renk değil; derinlik, hareket, ışık ve teknoloji hissi. Bilimsel mod ve favoriler de kullanımı güçlendiriyor.";
+      }
+
+      if(t.includes("teşekkür")){
+        return "Her zaman. İstersen sonraki adımda bunu gerçek API bağlı yapay zekalı hale de çevirebiliriz.";
+      }
+
+      return "Bunu anladım. Sana şu konuda yardımcı olabilirim:\n- yüzde hesabı\n- kdv hesabı\n- slogan üretme\n- kısa matematik işlemleri\n- hesap makinesine formül yerleştirme";
+    }
+
+    function addChatMessage(role, text, isTyping = false){
+      const div = document.createElement("div");
+      div.className = "msg " + role;
+
+      if(isTyping){
+        div.id = "typingMessage";
+        div.innerHTML = `
+          <div class="avatar ai">AI</div>
+          <div class="bubble typing"><span></span><span></span><span></span></div>
+        `;
+      }else{
+        div.innerHTML = `
+          <div class="avatar ${role}">${role === "ai" ? "AI" : "U"}</div>
+          <div class="bubble">${escapeHtml(text)}</div>
+        `;
+      }
+
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function removeTyping(){
+      const typing = document.getElementById("typingMessage");
+      if(typing) typing.remove();
+    }
+
+    function sendChat(){
+      const text = chatInput.value.trim();
+      if(!text) return;
+      playClick();
+      addChatMessage("user", text);
+      chatInput.value = "";
+
+      addChatMessage("ai", "", true);
+
+      setTimeout(() => {
+        removeTyping();
+        const reply = getAIReply(text);
+        addChatMessage("ai", reply);
+      }, 600);
+    }
+
+    function quickAsk(text){
+      addChatMessage("user", text);
+      addChatMessage("ai", "", true);
+      setTimeout(() => {
+        removeTyping();
+        addChatMessage("ai", getAIReply(text));
+      }, 500);
+    }
+
+    function toggleCommandPalette(force){
+      const shouldOpen = typeof force === "boolean" ? force : !commandPalette.classList.contains("open");
+      commandPalette.classList.toggle("open", shouldOpen);
+      if(shouldOpen){
+        setTimeout(() => paletteInput.focus(), 40);
+      }
+    }
+
+    function paletteRun(cmd){
+      playClick();
+      if(cmd === "scientific") toggleScientific();
+      if(cmd === "favorite") saveFavorite();
+      if(cmd === "clear") clearAll();
+      if(cmd === "usd"){
+        const usd = document.getElementById("usdTry").textContent;
+        expression = usd !== "Hata" && usd !== "Yükleniyor..." ? usd : "";
+        ustSatir.textContent = "USD kuru getirildi";
+        updateDisplay();
+      }
+      toggleCommandPalette(false);
+    }
+
+    paletteInput?.addEventListener("input", () => {
+      const q = paletteInput.value.toLowerCase().trim();
+      if(!q) return;
+
+      if(q.includes("bilim")) return;
+      if(q.includes("favor")) return;
+      if(q.includes("temiz")) return;
+      if(q.includes("usd")) return;
+
+      if(q.includes("yüzde")){
+        paletteRun("clear");
+        setFormula("500*18/100");
+      }
+    });
+
+    document.addEventListener("mousemove", (e) => {
+      mouseLight.style.transform = `translate(${e.clientX - 260}px, ${e.clientY - 260}px)`;
+    });
+
+    document.addEventListener("keydown", function(e){
+      if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){
+        e.preventDefault();
+        toggleCommandPalette();
+        return;
+      }
+
+      if(e.key === "Escape" && commandPalette.classList.contains("open")){
+        toggleCommandPalette(false);
+        return;
+      }
+
+      if(document.activeElement === paletteInput){
+        if(e.key === "Enter"){
+          e.preventDefault();
+          const q = paletteInput.value.toLowerCase();
+          if(q.includes("bilim")) paletteRun("scientific");
+          else if(q.includes("favor")) paletteRun("favorite");
+          else if(q.includes("temiz")) paletteRun("clear");
+          else if(q.includes("usd")) paletteRun("usd");
+          else toggleCommandPalette(false);
+        }
+        return;
+      }
+
+      if(document.activeElement === chatInput){
+        if(e.key === "Enter" && !e.shiftKey){
+          e.preventDefault();
+          sendChat();
+        }
+        return;
+      }
+
+      const key = e.key;
+
+      if(!isNaN(key)) append(key);
+      else if(["+","-","*","/"].includes(key)) append(key);
+      else if(key === ".") append(".");
+      else if(key === "Enter" || key === "="){
+        e.preventDefault();
+        calculate();
+      }
+      else if(key === "Backspace") backspace();
+      else if(key === "Escape") clearAll();
+      else if(key === "%") percent();
+    });
+
+    window.addEventListener("load", () => {
+      createStars();
+      loadPersistent();
+      applySavedTheme();
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      fetchLiveRates();
+      setInterval(fetchLiveRates, 1800000);
+
+      updateMemoryUI();
+      renderHistory();
+      renderFavorites();
+
+      if(scientificMode){
+        sciPanel.classList.add("open");
+        sciToggle.textContent = "Bilimsel Mod Kapat";
+      }
+
+      addChatMessage("ai", "Hoş geldin. Ben TUNAX AI.\nBir şey sorabilir, kısa hesap yardımı isteyebilir veya ifadeyi hesap makinesine yerleştirmemi isteyebilirsin.");
+
+      setTimeout(() => {
+        introScreen.classList.add("hide");
+      }, 3000);
+    });
+
+    updateDisplay(false);
+  </script>
+</body>
+</html><!-- ============================= -->
+<!-- TUNAX PREMIUM EXTRA MODULE -->
+<!-- ============================= -->
+
+<style>
+
+.extra-panel{
+margin-top:25px;
+display:grid;
+grid-template-columns:1fr 1fr 1fr;
+gap:20px;
+}
+
+.extra-card{
+padding:18px;
+border-radius:20px;
+background:rgba(255,255,255,.04);
+border:1px solid rgba(255,255,255,.08);
+backdrop-filter:blur(12px);
+box-shadow:0 10px 25px rgba(0,0,0,.35);
+}
+
+.extra-title{
+font-weight:800;
+margin-bottom:10px;
+color:#ffd66b;
+letter-spacing:1px;
+}
+
+.extra-input{
+width:100%;
+padding:10px;
+border-radius:10px;
+border:none;
+margin-top:8px;
+background:#0d1015;
+color:white;
+}
+
+.extra-btn{
+margin-top:10px;
+padding:8px 12px;
+border-radius:8px;
+border:none;
+background:#ffd66b;
+font-weight:bold;
+cursor:pointer;
+}
+
+.particle{
+position:fixed;
+width:4px;
+height:4px;
+background:#ffd66b;
+border-radius:50%;
+pointer-events:none;
+opacity:.6;
+animation:particleFloat linear infinite;
+}
+
+@keyframes particleFloat{
+0%{transform:translateY(0)}
+100%{transform:translateY(-120vh)}
+}
+
+.ai-box{
+position:fixed;
+right:20px;
+bottom:20px;
+width:280px;
+background:#0b0d11;
+border:1px solid rgba(255,255,255,.1);
+border-radius:16px;
+padding:14px;
+box-shadow:0 15px 40px rgba(0,0,0,.6);
+}
+
+.ai-title{
+font-weight:900;
+color:#ffd66b;
+margin-bottom:8px;
+}
+
+.ai-input{
+width:100%;
+padding:8px;
+border:none;
+border-radius:8px;
+background:#151922;
+color:white;
+}
+
+.ai-output{
+margin-top:8px;
+font-size:14px;
+color:#cfd5e3;
+}
+
+</style>
+
+
+<div class="extra-panel">
+
+<div class="extra-card">
+<div class="extra-title">DÖVİZ ÇEVİRİCİ</div>
+
+<input id="amount" class="extra-input" placeholder="Miktar">
+
+<select id="currency" class="extra-input">
+<option value="USD">USD</option>
+<option value="EUR">EUR</option>
+<option value="GBP">GBP</option>
+</select>
+
+<button class="extra-btn" onclick="convertCurrency()">TL'ye Çevir</button>
+
+<div id="currencyResult"></div>
+</div>
+
+
+<div class="extra-card">
+
+<div class="extra-title">KDV HESAPLAMA</div>
+
+<input id="kdvValue" class="extra-input" placeholder="Tutar">
+
+<button class="extra-btn" onclick="calcKDV()">%18 KDV</button>
+
+<div id="kdvResult"></div>
+
+</div>
+
+
+<div class="extra-card">
+
+<div class="extra-title">İNDİRİM HESAPLAMA</div>
+
+<input id="discountPrice" class="extra-input" placeholder="Fiyat">
+
+<input id="discountRate" class="extra-input" placeholder="%">
+
+<button class="extra-btn" onclick="calcDiscount()">Hesapla</button>
+
+<div id="discountResult"></div>
+
+</div>
+
+</div>
+
+
+
+<div class="ai-box">
+
+<div class="ai-title">TUNAX AI</div>
+
+<input id="aiInput" class="ai-input" placeholder="bir işlem yaz">
+
+<div id="aiOutput" class="ai-output"></div>
+
+</div>
+
+
+
+<script>
+
+
+async function convertCurrency(){
+
+let amount=document.getElementById("amount").value
+let currency=document.getElementById("currency").value
+
+let res=await fetch(`https://api.frankfurter.app/latest?from=${currency}&to=TRY`)
+let data=await res.json()
+
+let rate=data.rates.TRY
+
+document.getElementById("currencyResult").innerHTML=
+(amount*rate).toFixed(2)+" TL"
+
+}
+
+
+
+function calcKDV(){
+
+let val=parseFloat(document.getElementById("kdvValue").value)
+
+let result=val*1.18
+
+document.getElementById("kdvResult").innerHTML=
+"Toplam: "+result.toFixed(2)
+
+}
+
+
+
+function calcDiscount(){
+
+let price=parseFloat(document.getElementById("discountPrice").value)
+
+let rate=parseFloat(document.getElementById("discountRate").value)
+
+let result=price-(price*rate/100)
+
+document.getElementById("discountResult").innerHTML=
+"Yeni fiyat: "+result.toFixed(2)
+
+}
+
+
+
+document.getElementById("aiInput").addEventListener("keydown",function(e){
+
+if(e.key==="Enter"){
+
+let input=this.value
+
+try{
+
+let result=Function("return "+input)()
+
+document.getElementById("aiOutput").innerText="Sonuç: "+result
+
+}catch{
+
+if(input.includes("%")){
+let parts=input.split("%")
+let val=parseFloat(parts[0])
+let rate=parseFloat(parts[1])
+let r=val*rate/100
+document.getElementById("aiOutput").innerText=r
+}
+
+else if(input.includes("sqrt")){
+let num=parseFloat(input.replace("sqrt",""))
+document.getElementById("aiOutput").innerText=Math.sqrt(num)
+}
+
+else{
+document.getElementById("aiOutput").innerText="Anlaşılmadı"
+}
+
+}
+
+}
+
+})
+
+
+
+function createParticles(){
+
+for(let i=0;i<40;i++){
+
+let p=document.createElement("div")
+
+p.className="particle"
+
+p.style.left=Math.random()*100+"%"
+
+p.style.top=Math.random()*100+"%"
+
+p.style.animationDuration=(5+Math.random()*8)+"s"
+
+document.body.appendChild(p)
+
+}
+
+}
+
+createParticles()
+
+
+
+document.querySelectorAll("button").forEach(btn=>{
+btn.addEventListener("click",()=>{
+let audio=new Audio("https://assets.mixkit.co/sfx/preview/mixkit-interface-click-1126.mp3")
+audio.volume=.2
+audio.play()
+})
+})
+
+
+</script>
